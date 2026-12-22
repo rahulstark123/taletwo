@@ -24,7 +24,7 @@ export function TruthOrDare() {
   return (
     <GameShell title="Truth or Dare" subtitle="Take turns. Answer honestly or do the dare, with a smile." score={`${done} played`}>
       <div className="flex flex-col items-center gap-6 text-center">
-        <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">{turn}&apos;s turn</p>
+        <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">{turn}&apos;s turn</p>
         {!card ? (
           <>
             <p className="font-display text-ld-headline-md text-ld-on-surface">Truth, or a dare?</p>
@@ -34,8 +34,8 @@ export function TruthOrDare() {
             </div>
           </>
         ) : (
-          <div className="w-full max-w-md animate-in fade-in zoom-in-95 rounded-3xl bg-gradient-to-br from-ld-secondary-container via-[#fbe3e6] to-ld-surface-container p-8 shadow-md duration-500">
-            <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">{card.type}</p>
+          <div className="w-full max-w-md animate-in fade-in zoom-in-95 rounded-3xl bg-gradient-to-br from-tale-300 to-tale-200 p-8 shadow-md duration-500">
+            <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">{card.type}</p>
             <p className="mt-3 font-display text-ld-headline-md leading-snug text-ld-on-surface">{card.text}</p>
           </div>
         )}
@@ -269,7 +269,7 @@ export function NeverHaveIEver() {
 function Question({ label, prompt, options, selected, onSelect, action }: { label: string; prompt: string; options: string[]; selected: number | null; onSelect: (i: number) => void; action: React.ReactNode }) {
   return (
     <div className="space-y-5">
-      <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">{label}</p>
+      <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">{label}</p>
       <p className="font-display text-ld-headline-md text-ld-on-surface">{prompt}</p>
       <div role="radiogroup" className="grid gap-3 sm:grid-cols-2">
         {options.map((o, i) => (

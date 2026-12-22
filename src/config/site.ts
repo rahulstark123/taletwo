@@ -1,6 +1,8 @@
 /** Public product identity. Non-secret, safe to import anywhere. */
 export const SITE = {
   name: "TaleTwo",
+  /** The company that makes TaleTwo. */
+  parent: { name: "Rasim Labs", url: "https://www.rasimlabs.store" },
   tagline: "Your little world, made for two.",
   brandMessage: "Every little moment deserves a place.",
   description:
@@ -8,6 +10,7 @@ export const SITE = {
   locale: "en_US",
   /** Search terms this site should be found for. Used in page metadata, not as a keyword stuffing list. */
   keywords: [
+    "TaleTwo by Rasim Labs",
     "couples app",
     "private app for couples",
     "relationship app",
@@ -26,7 +29,7 @@ export const SITE = {
 } as const;
 
 /** Production address used for canonical links, sitemap and social previews when no env value is set. */
-const PRODUCTION_URL = "https://www.gettaletwo.fun";
+const PRODUCTION_URL = "https://taletwo.rasimlabs.store";
 
 /** Public base URL from NEXT_PUBLIC_APP_URL; falls back to production on Vercel and localhost in development. */
 export function getAppUrl(): string {

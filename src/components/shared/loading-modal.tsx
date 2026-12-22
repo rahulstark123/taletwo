@@ -49,7 +49,7 @@ export function LoadingModal({
       aria-label={label}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-ld-surface/80 px-6 backdrop-blur-sm"
     >
-      <div className="tt-motion flex w-full max-w-xs flex-col items-center gap-6 rounded-3xl bg-ld-surface-container-lowest px-8 py-10 text-center shadow-[0_24px_64px_-24px_rgba(64,56,50,0.35)]">
+      <div className="tt-motion flex w-full max-w-xs flex-col items-center gap-6 rounded-3xl bg-ld-surface-container-lowest px-8 py-10 text-center shadow-2xl shadow-tale-950/15">
         <div className="relative h-16 w-24" aria-hidden="true">
           <span
             className="absolute left-0 top-0 size-16 rounded-full border-[3px] border-ld-primary"

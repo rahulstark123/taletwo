@@ -37,7 +37,7 @@ const THEMES: { value: ThemeChoice; label: string; hint: string; icon: typeof Su
 
 function Card({ id, title, description, children }: { id: string; title: string; description: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="space-y-5 rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm sm:p-8">
+    <section aria-labelledby={id} className="space-y-5 rounded-3xl border border-border bg-card p-6 sm:p-8">
       <div className="space-y-1">
         <h2 id={id} className="font-display text-ld-title-lg text-ld-on-surface">{title}</h2>
         <p className="text-ld-body-sm text-ld-on-surface-variant">{description}</p>
@@ -185,7 +185,7 @@ export function SettingsBoard({ initial }: { initial: SettingsInitial }) {
               {initial.verified ? "Email verified" : "Email not verified"}
             </p>
           </div>
-          <Link href="/app/profile" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-ld-surface-container-lowest px-4 text-ld-label-sm text-ld-primary ring-1 ring-ld-outline-variant/50">
+          <Link href="/app/profile" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-ld-surface-container-lowest px-4 text-ld-label-sm text-ld-primary ring-1 ring-ld-outline-variant/50">
             <UserRound className="size-4" aria-hidden="true" />
             Edit profile
           </Link>
@@ -197,15 +197,15 @@ export function SettingsBoard({ initial }: { initial: SettingsInitial }) {
           <p className="font-mono text-2xl tracking-[0.25em] text-ld-on-surface" aria-label={`Your space code ${code.split("").join(" ")}`}>
             {code}
           </p>
-          <button type="button" onClick={copyCode} className="inline-flex h-10 items-center gap-2 rounded-xl bg-ld-surface-container px-4 text-ld-label-sm text-ld-on-surface">
+          <button type="button" onClick={copyCode} className="inline-flex h-10 items-center gap-2 rounded-full bg-ld-surface-container px-4 text-ld-label-sm text-ld-on-surface">
             <Copy className="size-4" aria-hidden="true" />
             {copied ? "Copied" : "Copy code"}
           </button>
-          <button type="button" onClick={() => setAddOpen(true)} disabled={initial.memberCount >= 2} className="inline-flex h-10 items-center gap-2 rounded-xl bg-ld-primary px-4 text-ld-label-sm text-ld-on-primary disabled:opacity-50">
+          <button type="button" onClick={() => setAddOpen(true)} disabled={initial.memberCount >= 2} className="inline-flex h-10 items-center gap-2 rounded-full bg-ld-primary px-4 text-ld-label-sm text-ld-on-primary disabled:opacity-50">
             <Plus className="size-4" aria-hidden="true" />
             Add partner
           </button>
-          <button type="button" onClick={regenerateCode} disabled={codeBusy} className="inline-flex h-10 items-center gap-2 rounded-xl bg-ld-surface-container px-4 text-ld-label-sm text-ld-on-surface disabled:opacity-50">
+          <button type="button" onClick={regenerateCode} disabled={codeBusy} className="inline-flex h-10 items-center gap-2 rounded-full bg-ld-surface-container px-4 text-ld-label-sm text-ld-on-surface disabled:opacity-50">
             <RefreshCw className="size-4" aria-hidden="true" />
             {codeBusy ? "Creating…" : "Make a new code"}
           </button>
@@ -258,7 +258,7 @@ export function SettingsBoard({ initial }: { initial: SettingsInitial }) {
             <p className="text-ld-label-md font-semibold text-ld-on-surface">Forgot your current password?</p>
             <p className="text-ld-caption text-ld-on-surface-variant">We will email a secure link to {initial.email}. Your current password keeps working until you use the link.</p>
           </div>
-          <button type="button" onClick={() => setResetOpen(true)} disabled={resetSent} className="inline-flex h-10 items-center gap-2 rounded-xl bg-ld-surface-container-lowest px-4 text-ld-label-sm text-ld-primary ring-1 ring-ld-outline-variant/50 hover:bg-ld-surface disabled:opacity-50">
+          <button type="button" onClick={() => setResetOpen(true)} disabled={resetSent} className="inline-flex h-10 items-center gap-2 rounded-full bg-ld-surface-container-lowest px-4 text-ld-label-sm text-ld-primary ring-1 ring-ld-outline-variant/50 hover:bg-ld-surface disabled:opacity-50">
             <Mail className="size-4" aria-hidden="true" />
             {resetSent ? "Link sent" : "Send reset link"}
           </button>
@@ -293,7 +293,7 @@ export function SettingsBoard({ initial }: { initial: SettingsInitial }) {
               {initial.memberCount} of 2 people connected
             </p>
             <div className="flex justify-end">
-              <button type="submit" disabled={spaceBusy || spaceName.trim() === (initial.workspaceName ?? "")} className="inline-flex h-11 items-center gap-2 rounded-xl bg-ld-primary px-5 text-ld-label-md text-ld-on-primary disabled:opacity-50">
+              <button type="submit" disabled={spaceBusy || spaceName.trim() === (initial.workspaceName ?? "")} className="inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-5 text-ld-label-md text-ld-on-primary disabled:opacity-50">
                 <Save className="size-4" aria-hidden="true" />
                 {spaceBusy ? "Saving…" : "Save name"}
               </button>
@@ -332,7 +332,7 @@ export function SettingsBoard({ initial }: { initial: SettingsInitial }) {
             </div>
             <p className="text-ld-caption text-ld-on-surface-variant">Plan budgets and other money in your space are shown in this currency. Subscriptions are billed in Indian rupees for now.</p>
             <div className="flex justify-end">
-              <button type="submit" disabled={locBusy || (country === initial.country && currency === initial.currency)} className="inline-flex h-11 items-center gap-2 rounded-xl bg-ld-primary px-5 text-ld-label-md text-ld-on-primary disabled:opacity-50">
+              <button type="submit" disabled={locBusy || (country === initial.country && currency === initial.currency)} className="inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-5 text-ld-label-md text-ld-on-primary disabled:opacity-50">
                 <Save className="size-4" aria-hidden="true" />
                 {locBusy ? "Saving…" : "Save"}
               </button>
@@ -374,7 +374,7 @@ export function SettingsBoard({ initial }: { initial: SettingsInitial }) {
             setLoggingOut(true);
             logOutAction();
           }}
-          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ld-surface-container px-5 text-ld-label-md text-ld-on-surface hover:bg-ld-surface-container-high sm:w-auto"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ld-surface-container px-5 text-ld-label-md text-ld-on-surface hover:bg-ld-surface-container-high sm:w-auto"
         >
           <LogOut className="size-4" aria-hidden="true" />
           Log out

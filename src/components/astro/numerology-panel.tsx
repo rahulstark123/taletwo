@@ -11,7 +11,7 @@ export function NumerologyPanel() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-      <section className="space-y-4 rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm">
+      <section className="space-y-4 rounded-3xl border border-border bg-card p-6">
         <h2 className="font-display text-ld-title-lg text-ld-on-surface">Your Life Path</h2>
         <p className="text-ld-body-sm text-ld-on-surface-variant">Enter a date of birth to see your Life Path number. Nothing you type here is saved.</p>
         <label className="block space-y-1.5">
@@ -26,10 +26,10 @@ export function NumerologyPanel() {
         </label>
       </section>
 
-      <section aria-live="polite" className="flex flex-col items-center justify-center rounded-3xl bg-ld-surface-container-lowest p-8 text-center shadow-sm">
+      <section aria-live="polite" className="flex flex-col items-center justify-center rounded-3xl border border-border bg-card p-8 text-center">
         {meaning && number ? (
           <>
-            <span className="font-display text-[4.5rem] leading-none text-ld-primary">{number}</span>
+            <span className="font-display text-[4.5rem] leading-none text-ld-primary font-light tracking-[-0.02em]">{number}</span>
             <h3 className="mt-4 font-display text-ld-title-lg text-ld-on-surface">{meaning.title}</h3>
             <p className="mt-2 max-w-sm text-ld-body-sm text-ld-on-surface-variant">{meaning.text}</p>
           </>

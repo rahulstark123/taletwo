@@ -4,20 +4,17 @@ import { APP_PLANS } from "@/config/subscriptions";
 import { LANDING_FAQS } from "@/config/faq";
 import { JsonLd } from "@/components/seo/json-ld";
 import { LandingHero } from "@/components/landing/hero";
-import {
-  BrandMoment,
-  FamilySection,
-  FeatureShowcase,
-  FinalCta,
-  HowItWorksLanding,
-  PrivacyGuarantee,
-} from "@/components/landing/sections";
-import { LandingPlanCards } from "@/components/landing/plan-cards";
-import { AstroCreditsSection, ModulesGrid, SpaceCodeSection, SupportAndPlansStrip } from "@/components/landing/new-features";
-import { LandingFaq } from "@/components/landing/faq";
-import { WriteUsSection } from "@/components/landing/write-us";
+import { RoomIndex } from "@/components/landing/room-index";
+import { MomentExplorer } from "@/components/landing/moment-explorer";
+import { Beliefs, FounderNote, HowItWorks, NameBand, Purpose, StatementBand } from "@/components/landing/story";
+import { WhySection } from "@/components/landing/why-section";
+import { AstroCredits } from "@/components/landing/astro-credits";
+import { Plans } from "@/components/landing/plans";
+import { FaqSection } from "@/components/landing/faq";
+import { CtaBanner } from "@/components/site/cta-banner";
+import { ContactLetter } from "@/components/site/contact-letter";
 
-const HOME_TITLE = `${SITE.name}: a private app for couples`;
+const HOME_TITLE = `${SITE.name} by ${SITE.parent.name}: a private app for couples`;
 const HOME_DESCRIPTION =
   "Save shared memories, write love letters, plan together and play couple games in one private space for two. Free to start.";
 
@@ -44,6 +41,7 @@ const appJsonLd = {
   applicationCategory: "LifestyleApplication",
   operatingSystem: "Any modern web browser",
   url: getAppUrl(),
+  publisher: { "@type": "Organization", name: SITE.parent.name, url: SITE.parent.url },
   offers: APP_PLANS.map((plan) => ({
     "@type": "Offer",
     name: `${plan.name} plan`,
@@ -63,25 +61,26 @@ const faqJsonLd = {
   })),
 };
 
-/** Landing page: one idea per section, couples first, family as an optional add-on. */
+/** Landing page. Section order and layout follow the Rasim Labs home page, in TaleTwo's colours. */
 export default function LandingPage() {
   return (
-    <div className="bg-ld-surface text-ld-on-surface">
+    <>
       <JsonLd data={[appJsonLd, faqJsonLd]} />
       <LandingHero />
-      <FeatureShowcase />
-      <ModulesGrid />
-      <SpaceCodeSection />
-      <AstroCreditsSection />
-      <FamilySection />
-      <BrandMoment />
-      <HowItWorksLanding />
-      <PrivacyGuarantee />
-      <LandingPlanCards />
-      <SupportAndPlansStrip />
-      <LandingFaq />
-      <WriteUsSection />
-      <FinalCta />
-    </div>
+      <RoomIndex />
+      <Purpose />
+      <MomentExplorer />
+      <StatementBand />
+      <HowItWorks />
+      <WhySection />
+      <FounderNote />
+      <NameBand />
+      <Beliefs />
+      <AstroCredits />
+      <Plans />
+      <FaqSection faqs={LANDING_FAQS} />
+      <CtaBanner />
+      <ContactLetter />
+    </>
   );
 }

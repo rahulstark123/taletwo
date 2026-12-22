@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { FaqSection } from "@/components/landing/faq";
 import { PricingTable } from "@/components/marketing/pricing-table";
-import { PageHeader } from "@/components/shared/page-header";
+import { CtaBanner } from "@/components/site/cta-banner";
+import { PageHero } from "@/components/site/page-hero";
+import { LANDING_FAQS } from "@/config/faq";
 
 export const metadata: Metadata = {
   title: "Pricing: free couples app with Pro and Max plans",
@@ -10,19 +13,26 @@ export const metadata: Metadata = {
   openGraph: { title: "TaleTwo pricing", url: "/pricing" },
 };
 
+/** The money questions from the landing page, so both pages always give the same answer. */
+const PRICING_FAQS = LANDING_FAQS.filter((item) => /free|subscription|credits|photos/i.test(item.q));
+
 export default function PricingPage() {
   return (
-    <div className="mx-auto max-w-5xl space-y-14 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <PageHeader
+    <>
+      <PageHero
         eyebrow="Pricing"
         title="Simple plans for your shared space."
-        description="Start free and upgrade whenever you want more room. One subscription covers both partners in your space."
+        description="Start free and upgrade when you want more room. One payment covers both partners, and your first space begins with 7 days of Pro."
       />
-      <PricingTable />
-      <p className="mx-auto max-w-2xl text-center text-xs leading-relaxed text-muted-foreground">
-        Prices are shown in Indian rupees for India and US dollars elsewhere. Taxes, if any, are shown at checkout.
-        Payments are processed by Razorpay.
-      </p>
-    </div>
+      <section aria-label="Plans" className="py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <PricingTable />
+        </div>
+      </section>
+      <div className="bg-muted/60">
+        <FaqSection faqs={PRICING_FAQS} title="Before you choose." id="pricing-questions" />
+      </div>
+      <CtaBanner />
+    </>
   );
 }

@@ -43,6 +43,19 @@
   --color-ld-outline: #857375;
   --color-ld-outline-variant: #d7c1c3;
 
+  /* Fixed ramps for the public site's full-colour bands. Same shades as the ld-* palette above, but they do
+     not change in dark mode. Rose is the brand and sage is the accent. */
+  --color-tale-50: #fff1e8;
+  --color-tale-200: #ffd9dc;
+  --color-tale-300: #febbc1;
+  --color-tale-400: #c97e8b;
+  --color-tale-700: #8c4b57;
+  --color-tale-900: #703440;
+  --color-tale-950: #4f1a26;
+  --color-sage-200: #cee9d2;
+  --color-sage-300: #b3cdb7;
+  --color-sage-700: #354c3b;
+
   --text-ld-hero: 3.5rem;
   --text-ld-hero--line-height: 68px;
   --text-ld-hero--letter-spacing: -0.02em;
@@ -162,8 +175,8 @@
   --tt-shadow-modal: 0 24px 64px -24px rgb(64 56 50 / 0.28);
 
   /* Typography */
-  --tt-font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
-  --tt-font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --tt-font-display: var(--font-instrument), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --tt-font-sans: var(--font-instrument), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --tt-font-heading: var(--tt-font-display);
 }
 
@@ -281,6 +294,8 @@
   /* Brand-specific utilities: bg-surface, text-tt-text-secondary, ... */
   --color-surface: var(--tt-surface);
   --color-surface-muted: var(--tt-surface-muted);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --color-brand-accent: var(--tt-accent);
   --color-brand-primary: var(--tt-primary);
   --color-brand-primary-hover: var(--tt-primary-hover);
@@ -303,6 +318,7 @@
   --shadow-modal: var(--tt-shadow-modal);
 
   --font-sans: var(--tt-font-sans);
+  --font-mono: var(--font-jetbrains);
   --font-display: var(--tt-font-display);
   --font-heading: var(--tt-font-heading);
 }
@@ -415,4 +431,220 @@
 .dark .bg-gradient-to-br {
   background-color: #5a4b4f;
   background-blend-mode: multiply;
+}
+
+/* ==========================================================================
+   Public site (landing, features, pricing, about, sign-in)
+   Layout, type and motion follow the Rasim Labs site. Colours are TaleTwo's own.
+   Public pages carry .site and the signed-in app carries .workspace. Both share these tokens.
+   ========================================================================== */
+.site,
+.site .dark,
+.workspace {
+  --background: var(--color-ld-surface);
+  --foreground: var(--color-ld-on-surface);
+  --card: var(--color-ld-surface-container-lowest);
+  --card-foreground: var(--color-ld-on-surface);
+  --muted: var(--color-ld-surface-container-low);
+  --muted-foreground: var(--color-ld-on-surface-variant);
+  --accent: var(--color-ld-surface-container);
+  --accent-foreground: var(--color-ld-on-surface);
+  --border: var(--color-ld-surface-container-highest);
+  --input: var(--color-ld-outline-variant);
+  --ring: var(--color-ld-primary);
+  --brand: var(--color-ld-primary);
+  --brand-foreground: var(--color-ld-on-primary);
+  /* Light serif for headlines. Body text stays in Instrument Sans. */
+  --tt-font-display: var(--font-newsreader), Georgia, serif;
+}
+
+.site.dark,
+.site .dark,
+.workspace.dark {
+  --card: var(--color-ld-surface-container);
+}
+
+/* In the app, panels sit inside cards. In dark mode they are a step lighter than the card, so they stay visible. */
+.workspace.dark {
+  --card: #2b2427;
+  --border: #42383b;
+  --color-ld-surface-container-low: #322a2d;
+  --color-ld-surface-container: #382f32;
+  --color-ld-surface-container-high: #42383b;
+  --color-ld-surface-container-highest: #4a3f41;
+}
+
+/* The signed-in app: the same look, with the older app tokens and type scale pointed at it. */
+.workspace {
+  --popover: var(--card);
+  --popover-foreground: var(--color-ld-on-surface);
+  --primary: var(--color-ld-primary);
+  --primary-foreground: var(--color-ld-on-primary);
+  --secondary: var(--color-ld-surface-container);
+  --secondary-foreground: var(--color-ld-on-surface);
+  --tt-background: var(--color-ld-surface);
+  --tt-surface: var(--card);
+  --tt-surface-muted: var(--color-ld-surface-container);
+  --tt-primary: var(--color-ld-primary);
+  --tt-primary-hover: var(--color-ld-on-primary-fixed-variant);
+  --tt-on-primary: var(--color-ld-on-primary);
+  --tt-text: var(--color-ld-on-surface);
+  --tt-text-secondary: var(--color-ld-on-surface-variant);
+  --tt-border: var(--border);
+  --tt-radius-card: 24px;
+  --tt-shadow-soft: none;
+
+  /* Headings are a light serif, a little larger than the old sans ones. */
+  --text-ld-headline-xl: 3.5rem;
+  --text-ld-headline-xl--line-height: 1.05;
+  --text-ld-headline-xl--letter-spacing: -0.02em;
+  --text-ld-headline-xl--font-weight: 300;
+  --text-ld-headline-xl-mobile: 2.5rem;
+  --text-ld-headline-xl-mobile--line-height: 1.08;
+  --text-ld-headline-xl-mobile--letter-spacing: -0.02em;
+  --text-ld-headline-xl-mobile--font-weight: 300;
+  --text-ld-headline-lg: 2.75rem;
+  --text-ld-headline-lg--line-height: 1.12;
+  --text-ld-headline-lg--letter-spacing: -0.015em;
+  --text-ld-headline-lg--font-weight: 300;
+  --text-ld-headline-lg-mobile: 2.125rem;
+  --text-ld-headline-lg-mobile--line-height: 1.15;
+  --text-ld-headline-lg-mobile--font-weight: 300;
+  --text-ld-headline-md: 1.75rem;
+  --text-ld-headline-md--line-height: 1.2;
+  --text-ld-headline-md--font-weight: 400;
+  --text-ld-title-lg: 1.375rem;
+  --text-ld-title-lg--line-height: 1.3;
+  --text-ld-title-lg--font-weight: 400;
+}
+
+@layer base {
+  .site,
+  .workspace {
+    font-weight: 450;
+    text-rendering: optimizeLegibility;
+  }
+  .workspace :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+  .site :is(h1, h2, h3, h4) {
+    font-family: inherit;
+    letter-spacing: normal;
+    text-wrap: balance;
+  }
+  .site section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+}
+
+/* Soft light behind the hero, in rose and sage. Decorative only. */
+.hero-aurora {
+  background:
+    radial-gradient(42% 55% at 14% 8%, rgb(233 168 174 / 0.42), transparent 70%),
+    radial-gradient(38% 50% at 88% 4%, rgb(206 233 210 / 0.5), transparent 70%),
+    radial-gradient(48% 55% at 58% 100%, rgb(233 168 174 / 0.22), transparent 70%);
+}
+.dark .hero-aurora,
+.dark.hero-aurora {
+  background:
+    radial-gradient(42% 55% at 14% 8%, rgb(201 126 139 / 0.26), transparent 70%),
+    radial-gradient(38% 50% at 88% 4%, rgb(120 145 125 / 0.16), transparent 70%),
+    radial-gradient(48% 55% at 58% 100%, rgb(201 126 139 / 0.14), transparent 70%);
+}
+
+.bg-aurora-band {
+  background-image: linear-gradient(120deg, rgb(233 168 174 / 0.34) 0%, rgb(206 233 210 / 0.42) 100%);
+}
+.dark .bg-aurora-band {
+  background-image: linear-gradient(120deg, rgb(201 126 139 / 0.18) 0%, rgb(120 145 125 / 0.12) 100%);
+}
+
+/* Dark blueprint panel for the name section. */
+.name-blueprint {
+  background:
+    radial-gradient(50% 60% at 100% 0%, rgb(201 126 139 / 0.28), transparent 70%),
+    radial-gradient(45% 55% at 0% 100%, rgb(179 205 183 / 0.1), transparent 70%),
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px) 0 0 / 40px 40px;
+}
+
+/* Closing band: deep rose with light from the top and a faint grid. */
+.cta-glow {
+  background:
+    radial-gradient(60% 90% at 50% -20%, rgb(233 168 174 / 0.4), transparent 70%),
+    radial-gradient(40% 60% at 100% 100%, rgb(201 126 139 / 0.35), transparent 70%),
+    radial-gradient(35% 55% at 0% 100%, rgb(179 205 183 / 0.16), transparent 70%),
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px) 0 0 / 48px 48px;
+}
+
+/* Soft light that follows the cursor over the hero. Positioned by HeroSpotlight. */
+.hero-spotlight {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 30%), rgb(140 75 87 / 0.07), transparent 70%);
+}
+.dark .hero-spotlight {
+  background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 30%), rgb(255 255 255 / 0.08), transparent 70%);
+}
+
+/* Credits section: a short bright piece of each strand travels to Astro AI. */
+.ai-flow {
+  stroke-dasharray: 0.1 1.1;
+  stroke-dashoffset: 0.1;
+}
+@keyframes ai-flow {
+  to { stroke-dashoffset: -1.1; }
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+/* FAQ conversation: the question is sent, dots show for a moment, then the reply lands. */
+@keyframes faq-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+}
+@keyframes faq-dots {
+  0%, 100% { opacity: 0; }
+  20%, 85% { opacity: 1; }
+}
+/* Each half of the strip is identical, so -50% loops cleanly. */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.faq-typing {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ai-flow { animation: ai-flow 3.3s linear infinite; }
+  .animate-menu-in { animation: menu-in 0.25s ease-out; }
+  .animate-marquee { animation: marquee 45s linear infinite; }
+  .faq-reply[data-open="true"] .faq-sent { animation: faq-in 0.35s ease-out both; }
+  .faq-reply[data-open="true"] .faq-typing { animation: faq-dots 0.8s linear 0.25s both; }
+  .faq-reply[data-open="true"] .faq-answer {
+    transform-origin: 0 100%;
+    animation: faq-in 0.45s ease-out 1s both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-flow { display: none; }
+}
+
+/* Very faint film grain over the public pages, so flat colour feels less digital. */
+.site::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }

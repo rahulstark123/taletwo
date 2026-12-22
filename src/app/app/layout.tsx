@@ -1,6 +1,9 @@
 import { Suspense, type ReactNode } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
+import { IncomingCallWatcher } from "@/components/party/incoming-call-watcher";
+import { ContentFrame } from "@/components/layout/content-frame";
+import { PlanProvider } from "@/components/layout/plan-context";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { AppTopbar } from "@/components/layout/app-topbar";
 import { ThemeRoot } from "@/components/layout/theme-root";
@@ -43,9 +46,10 @@ async function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <ThemeRoot theme={me.theme}>
-    <div className="min-h-dvh bg-background">
+    <PlanProvider plan={me.plan}>
+    <div className="min-h-dvh bg-background text-foreground">
       <AppSidebar />
-      <div className="flex min-h-dvh flex-col lg:pl-64">
+      <div className="flex min-h-dvh flex-col lg:pl-[17.25rem]">
         <AppTopbar
           userName={displayName}
           userEmail={me.email}
@@ -55,12 +59,14 @@ async function AppShell({ children }: { children: ReactNode }) {
           spaceCode={spaceCode}
           theme={me.theme}
         />
-        <main id="main" className="flex-1 px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-16 lg:pt-10">
-          <div className="mx-auto w-full max-w-6xl">{children}</div>
+        <main id="main" className="flex-1 px-4 pb-32 pt-8 sm:px-6 lg:px-10 lg:pb-20 lg:pt-12">
+          <ContentFrame>{children}</ContentFrame>
         </main>
       </div>
       <MobileNav />
+      <IncomingCallWatcher enabled={Boolean(process.env.AGORA_APP_ID && process.env.AGORA_APP_CERTIFICATE)} />
     </div>
+    </PlanProvider>
     </ThemeRoot>
   );
 }

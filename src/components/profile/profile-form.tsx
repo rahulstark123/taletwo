@@ -117,14 +117,14 @@ export function ProfileForm({ me, workspaceId, partnerName, memberCount }: { me:
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       {/* Profile */}
-      <section aria-labelledby="profile-details" className="space-y-6 rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm sm:p-8">
+      <section aria-labelledby="profile-details" className="space-y-6 rounded-3xl border border-border bg-card p-6 sm:p-8">
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
           <div className="relative">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL from private storage
               <img src={avatarUrl} alt="Your profile photo" className="size-24 rounded-full object-cover shadow-sm ring-4 ring-ld-surface" />
             ) : (
-              <span aria-hidden="true" className="flex size-24 items-center justify-center rounded-full bg-ld-secondary-container font-display text-[32px] text-ld-on-secondary-container shadow-sm ring-4 ring-ld-surface">{initial}</span>
+              <span aria-hidden="true" className="flex size-24 items-center justify-center rounded-full bg-ld-secondary-container font-display text-[32px] text-ld-on-secondary-container shadow-sm ring-4 ring-ld-surface font-light tracking-[-0.02em]">{initial}</span>
             )}
           </div>
           <div className="flex flex-col items-center gap-2 sm:items-start">
@@ -196,7 +196,7 @@ export function ProfileForm({ me, workspaceId, partnerName, memberCount }: { me:
               <LogOut className="size-4" aria-hidden="true" />
               Log out
             </button>
-            <button type="submit" disabled={!dirty || !nameOk || busy !== null} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-40">
+            <button type="submit" disabled={!dirty || !nameOk || busy !== null} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-40">
               <Check className="size-4" aria-hidden="true" />
               {busy === "save" ? "Saving…" : "Save changes"}
             </button>
@@ -206,7 +206,7 @@ export function ProfileForm({ me, workspaceId, partnerName, memberCount }: { me:
 
       {/* Couple */}
       <aside aria-labelledby="couple-card" className="space-y-5">
-        <section className="space-y-4 rounded-3xl bg-ld-surface-container p-6 shadow-sm">
+        <section className="space-y-4 rounded-3xl bg-ld-surface-container p-6">
           <div className="flex items-center gap-3">
             <span className="flex size-10 items-center justify-center rounded-full bg-ld-surface-container-lowest text-ld-primary"><Users className="size-4" aria-hidden="true" /></span>
             <h2 id="couple-card" className="font-display text-ld-title-lg text-ld-on-surface">Your couple space</h2>
@@ -221,8 +221,8 @@ export function ProfileForm({ me, workspaceId, partnerName, memberCount }: { me:
           </p>
         </section>
 
-        <section className="rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm">
-          <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">Privacy</p>
+        <section className="rounded-3xl border border-border bg-card p-6">
+          <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">Privacy</p>
           <p className="mt-2 text-ld-body-sm text-ld-on-surface-variant">Your profile photo is stored privately. Only you can see the file, and links to it expire after an hour.</p>
         </section>
       </aside>

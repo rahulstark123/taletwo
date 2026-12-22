@@ -12,11 +12,11 @@ import { Pagination, usePagination } from "@/components/shared/pagination";
 type Tab = "today" | "history";
 
 const CATEGORY_COVER: Record<QuestionCategoryValue, string> = {
-  FUN: "from-ld-tertiary-fixed via-ld-surface-container to-ld-surface",
-  MEMORIES: "from-[#f5ead7] via-ld-surface-container to-ld-surface",
-  DEEP_CONVERSATIONS: "from-[#ebe3f2] via-ld-surface-container to-ld-surface",
-  FUTURE: "from-[#dfe9f3] via-ld-surface-container to-[#f4efe6]",
-  ROMANCE: "from-ld-secondary-container via-[#fbe3e6] to-ld-surface-container",
+  FUN: "from-sage-200 to-sage-200",
+  MEMORIES: "from-tale-50 to-tale-200",
+  DEEP_CONVERSATIONS: "from-tale-200 to-tale-300",
+  FUTURE: "from-sage-300 to-sage-200",
+  ROMANCE: "from-tale-300 to-tale-200",
 };
 
 const longDate = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" });
@@ -102,12 +102,12 @@ export function QuestionBoard({ initial }: { initial: DailyQuestionView }) {
     <div className="space-y-8">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
-          <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">{longDate.format(new Date(`${view.day}T12:00:00Z`))}</p>
+          <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">{longDate.format(new Date(`${view.day}T12:00:00Z`))}</p>
           <p className="max-w-xl text-ld-body-md text-ld-on-surface-variant">One question a day. Answer on your own, and read each other&apos;s when you are both ready.</p>
         </div>
         <div role="tablist" aria-label="Daily question sections" className="inline-flex w-fit gap-1 rounded-full bg-ld-surface-container p-1">
           {([["today", "Today", MessageCircle], ["history", "History", BookOpen]] as const).map(([key, label, Icon]) => (
-            <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className={cn("inline-flex h-10 items-center gap-2 rounded-full px-4 text-ld-label-md transition-colors", tab === key ? "bg-ld-surface-container-lowest text-ld-on-surface shadow-sm" : "text-ld-on-surface-variant hover:text-ld-on-surface")}>
+            <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className={cn("inline-flex h-10 items-center gap-2 rounded-full px-4 text-ld-label-md transition-colors", tab === key ? "bg-brand text-brand-foreground" : "text-ld-on-surface-variant hover:text-ld-on-surface")}>
               <Icon className="size-4" aria-hidden="true" />
               {label}
             </button>
@@ -118,7 +118,7 @@ export function QuestionBoard({ initial }: { initial: DailyQuestionView }) {
       {tab === "today" ? (
         <>
           {/* Question */}
-          <section aria-labelledby="today-question" className={cn("relative overflow-hidden rounded-3xl bg-gradient-to-br p-7 shadow-sm sm:p-10", CATEGORY_COVER[view.question.category])}>
+          <section aria-labelledby="today-question" className={cn("relative overflow-hidden rounded-3xl bg-gradient-to-br p-7 sm:p-10", CATEGORY_COVER[view.question.category])}>
             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-ld-surface/40 blur-2xl" />
             <div className="relative space-y-5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-ld-surface/80 px-3 py-1 text-ld-caption font-medium text-ld-on-surface">
@@ -139,7 +139,7 @@ export function QuestionBoard({ initial }: { initial: DailyQuestionView }) {
 
           <div className="grid gap-6 lg:grid-cols-2">
             {/* Mine */}
-            <section aria-labelledby="my-answer" className="flex flex-col gap-4 rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm">
+            <section aria-labelledby="my-answer" className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-6">
               <div className="flex items-center justify-between">
                 <h3 id="my-answer" className="font-display text-ld-headline-md text-ld-on-surface">Your answer</h3>
                 {view.mine && !editing && view.canEdit && (
@@ -173,7 +173,7 @@ export function QuestionBoard({ initial }: { initial: DailyQuestionView }) {
                       {view.mine && (
                         <button type="button" onClick={() => { setDraft(view.mine?.body ?? ""); setEditing(false); }} className="h-10 rounded-full px-4 text-ld-label-sm text-ld-on-surface-variant hover:bg-ld-on-surface/5">Cancel</button>
                       )}
-                      <button type="submit" disabled={saving || !draft.trim()} className="inline-flex h-10 items-center gap-2 rounded-full bg-ld-primary px-5 text-ld-label-sm text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50">
+                      <button type="submit" disabled={saving || !draft.trim()} className="inline-flex h-10 items-center gap-2 rounded-full bg-ld-primary px-5 text-ld-label-sm text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50">
                         <Check className="size-4" aria-hidden="true" />
                         {saving ? "Saving…" : view.mine ? "Update" : "Save answer"}
                       </button>
@@ -188,7 +188,7 @@ export function QuestionBoard({ initial }: { initial: DailyQuestionView }) {
             </section>
 
             {/* Partner */}
-            <section aria-labelledby="partner-answer" className="flex flex-col gap-4 rounded-3xl bg-ld-surface-container p-6 shadow-sm">
+            <section aria-labelledby="partner-answer" className="flex flex-col gap-4 rounded-3xl bg-ld-surface-container p-6">
               <div className="flex items-center justify-between">
                 <h3 id="partner-answer" className="font-display text-ld-headline-md text-ld-on-surface">{partnerName}&apos;s answer</h3>
                 {view.partnerStatus.answered && view.partnerStatus.revealed && (
@@ -239,7 +239,7 @@ export function QuestionBoard({ initial }: { initial: DailyQuestionView }) {
           </div>
 
           {/* Reveal settings */}
-          <section aria-labelledby="reveal-settings" className="rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm">
+          <section aria-labelledby="reveal-settings" className="rounded-3xl border border-border bg-card p-6">
             <h3 id="reveal-settings" className="font-display text-ld-title-lg text-ld-on-surface">When should answers show?</h3>
             <p className="mb-4 text-ld-caption text-ld-on-surface-variant">This applies to both of you.</p>
             <div role="radiogroup" className="grid gap-3 md:grid-cols-2">
@@ -289,7 +289,7 @@ function History({ history, category, onCategory, partnerName }: { history: Dail
         <>
         <ol className="space-y-5">
           {historyPaged.pageItems.map((item) => (
-            <li key={item.day} className="rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm">
+            <li key={item.day} className="rounded-3xl border border-border bg-card p-6">
               <p className="text-ld-caption text-ld-on-surface-variant">
                 {new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${item.day}T12:00:00Z`))}
                 <span aria-hidden="true"> · </span>
@@ -328,7 +328,7 @@ function History({ history, category, onCategory, partnerName }: { history: Dail
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" aria-pressed={active} onClick={onClick} className={cn("rounded-full px-3 py-1.5 text-ld-caption transition-colors", active ? "bg-ld-on-surface text-ld-surface" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}>
+    <button type="button" aria-pressed={active} onClick={onClick} className={cn("rounded-full px-3 py-1.5 text-ld-caption transition-colors", active ? "bg-brand text-brand-foreground" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}>
       {children}
     </button>
   );

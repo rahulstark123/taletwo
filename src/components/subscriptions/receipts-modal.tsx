@@ -41,7 +41,7 @@ export function ReceiptsModal({ onClose }: { onClose: () => void }) {
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ld-on-surface/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-tale-950/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div role="dialog" aria-modal="true" aria-labelledby="receipts-title" className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-ld-surface-container-lowest shadow-xl sm:rounded-3xl">
         <div className="flex items-start justify-between gap-4 border-b border-ld-outline-variant/40 p-6">
           <div className="flex items-center gap-3">
@@ -95,7 +95,7 @@ export function ReceiptsModal({ onClose }: { onClose: () => void }) {
                       <a
                         href={`/api/billing/receipts/${r.id}/invoice`}
                         download
-                        className="inline-flex h-10 items-center gap-2 rounded-xl bg-ld-surface-container-lowest px-4 text-ld-label-sm text-ld-primary ring-1 ring-ld-outline-variant/50 transition-colors hover:bg-ld-surface"
+                        className="inline-flex h-10 items-center gap-2 rounded-full bg-ld-surface-container-lowest px-4 text-ld-label-sm text-ld-primary ring-1 ring-ld-outline-variant/50 transition-colors hover:bg-ld-surface"
                       >
                         <Download className="size-4" aria-hidden="true" />
                         Invoice PDF

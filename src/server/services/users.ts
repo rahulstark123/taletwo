@@ -2,6 +2,8 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import { AppError } from "@/server/errors";
 import { getActiveWorkspaceForUser } from "@/server/services/workspaces";
+import { getActivePlan } from "@/server/services/billing";
+import { APP_PLANS } from "@/config/subscriptions";
 import { deletePrivateObjects, readUrl } from "@/server/storage/r2";
 
 /** A short-lived link to the user's own profile photo, or null. Only the owner's path is ever signed. */
@@ -15,7 +17,7 @@ async function signAvatar(path: string | null): Promise<string | null> {
 }
 
 export type { ThemeValue, MeResponse } from "@/lib/me-types";
-import type { MeResponse, ThemeValue } from "@/lib/me-types";
+import type { MeResponse, PlanStatus, ThemeValue } from "@/lib/me-types";
 
 export interface UpdateProfileInput {
   displayName: string;
@@ -37,8 +39,18 @@ export async function getMe(userId: string): Promise<MeResponse> {
   if (!profile) throw new AppError("NOT_FOUND", "We could not find your profile. Please log in again.", 404);
 
   const workspace = await getActiveWorkspaceForUser(userId);
+  const current = workspace ? await getActivePlan(workspace.id) : null;
+  const planId = current?.plan ?? "free";
+  const plan: PlanStatus = {
+    id: planId,
+    name: APP_PLANS.find((p) => p.id === planId)?.name ?? "Free",
+    cycle: current?.cycle ?? null,
+    endsAt: current?.currentPeriodEnd ?? null,
+    trial: planId !== "free" && current?.cycle === null,
+  };
 
   return {
+    plan,
     id: profile.id,
     email: profile.email,
     displayName: profile.displayName,

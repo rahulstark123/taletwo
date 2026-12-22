@@ -51,7 +51,7 @@ export function LetterPaper({ body, title, from, dateLabel, paper, occasion, pla
   return (
     <article
       className={cn(
-        "relative mx-auto w-full max-w-2xl overflow-hidden rounded-[6px] px-7 pb-12 pt-10 shadow-[0_24px_60px_-28px_rgba(64,56,50,0.45)] sm:px-12 sm:pt-14",
+        "relative mx-auto w-full max-w-2xl overflow-hidden rounded-[6px] px-7 pb-12 pt-10 shadow-2xl shadow-tale-950/15 sm:px-12 sm:pt-14",
         style.sheet,
         "paper-ink",
         className
@@ -73,7 +73,7 @@ export function LetterPaper({ body, title, from, dateLabel, paper, occasion, pla
       />
 
       <header className="relative space-y-1 border-b border-ld-on-surface/10 pb-4">
-        {occasion && <p className="text-ld-label-sm font-semibold uppercase tracking-[0.18em] text-ld-primary">{occasion}</p>}
+        {occasion && <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">{occasion}</p>}
         {title && <h2 className="font-display text-[1.6rem] leading-snug text-ld-on-surface sm:text-[1.9rem]">{title}</h2>}
         <p className="font-display text-ld-body-sm italic text-ld-on-surface-variant">{dateLabel}</p>
       </header>

@@ -1,3 +1,4 @@
+import RasimLabsCredit from "@/components/brand/rasim-labs-credit";
 import { Wordmark } from "@/components/brand/logo";
 import { AppNavList } from "@/components/layout/app-nav";
 
@@ -17,17 +18,20 @@ function dailyLine() {
   return LINES[day % LINES.length];
 }
 
-/** Fixed desktop sidebar (1024px and up). */
+/** Floating desktop sidebar (1024px and up). */
 export function AppSidebar() {
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
-      <div className="flex h-16 items-center px-6">
+    <aside className="fixed inset-y-3 left-3 z-30 hidden w-64 flex-col overflow-hidden rounded-3xl border border-border bg-card lg:flex">
+      <div className="flex h-[4.5rem] shrink-0 items-center px-5">
         <Wordmark />
       </div>
-      <div className="flex-1 overflow-y-auto px-3 pb-6 pt-2">
+      <div className="flex-1 overflow-y-auto px-3 pb-6 pt-1">
         <AppNavList />
       </div>
-      <p className="mx-6 mb-6 font-display text-[13px] italic leading-snug text-muted-foreground">&ldquo;{dailyLine()}&rdquo;</p>
+      <div className="shrink-0 border-t border-border px-5 py-4">
+        <p className="mb-3 font-display text-[1.0625rem] font-light leading-snug text-foreground">&ldquo;{dailyLine()}&rdquo;</p>
+        <RasimLabsCredit />
+      </div>
     </aside>
   );
 }

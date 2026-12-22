@@ -1,4 +1,4 @@
-import { PageHeader } from "@/components/shared/page-header";
+import { PageHero } from "@/components/site/page-hero";
 
 export interface LegalSection {
   heading: string;
@@ -18,28 +18,30 @@ export function LegalPage({
   sections: LegalSection[];
 }) {
   return (
-    <div className="mx-auto max-w-3xl space-y-10 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <PageHeader eyebrow="Legal" title={title} description={updated} />
-      {notice && (
-        <p role="note" className="rounded-md border border-brand-accent/60 bg-brand-accent/15 px-4 py-3 text-sm text-foreground">
-          {notice}
-        </p>
-      )}
-      <div className="space-y-8">
-        {sections.map((section) => (
-          <section key={section.heading} aria-labelledby={`legal-${slug(section.heading)}`} className="space-y-3">
-            <h2 id={`legal-${slug(section.heading)}`} className="text-card-title text-foreground">
-              {section.heading}
-            </h2>
-            {section.body.map((paragraph) => (
-              <p key={paragraph} className="text-base leading-relaxed text-muted-foreground">
-                {paragraph}
-              </p>
-            ))}
-          </section>
-        ))}
+    <>
+      <PageHero eyebrow="Legal" title={title} description={updated} />
+      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
+        {notice && (
+          <p role="note" className="mb-10 rounded-2xl border border-border bg-accent px-5 py-4 text-sm text-foreground">
+            {notice}
+          </p>
+        )}
+        <div className="space-y-12">
+          {sections.map((section) => (
+            <section key={section.heading} aria-labelledby={`legal-${slug(section.heading)}`}>
+              <h2 id={`legal-${slug(section.heading)}`} className="text-xl font-semibold text-foreground">
+                {section.heading}
+              </h2>
+              <div className="mt-3 space-y-3 leading-relaxed text-muted-foreground">
+                {section.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

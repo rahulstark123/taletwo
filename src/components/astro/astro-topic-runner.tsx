@@ -57,7 +57,7 @@ export function AstroTopicRunner({ topic, title, cost, samples }: { topic: Astro
   }
 
   return (
-    <section className="space-y-5 rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm sm:p-8">
+    <section className="space-y-5 rounded-3xl border border-border bg-card p-6 sm:p-8">
       <div className="space-y-1">
         <h2 className="font-display text-ld-title-lg text-ld-on-surface">Your {title.toLowerCase()} reading</h2>
         <p className="text-ld-caption text-ld-on-surface-variant">

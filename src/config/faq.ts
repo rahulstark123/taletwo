@@ -8,7 +8,7 @@ export const LANDING_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Is TaleTwo only for couples?",
-    a: "TaleTwo is built for two partners. You can also invite family members to your space if you want to. There are no public followers or public feeds.",
+    a: "TaleTwo is built for two partners. A couple space holds exactly two people, and there are no public followers or public feeds. A family circle is planned for later.",
   },
   {
     q: "Can my partner and I use the same private space?",

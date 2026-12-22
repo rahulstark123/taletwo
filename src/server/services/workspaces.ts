@@ -66,6 +66,9 @@ export async function getActiveWorkspaceForUser(userId: string): Promise<Workspa
  * Creates a workspace and makes the creator its first active member, in one transaction.
  * The workspace id is a sequential integer assigned by the database (1, 2, 3, ...).
  */
+/** Length of the free Pro trial for a person's first space. */
+const TRIAL_DAYS = 7;
+
 export async function createWorkspace(userId: string): Promise<WorkspaceSummary> {
   const existing = await getActiveWorkspaceForUser(userId);
   if (existing) throw new AppError("ALREADY_IN_WORKSPACE", "You already belong to a workspace.", 409);
@@ -78,7 +81,11 @@ export async function createWorkspace(userId: string): Promise<WorkspaceSummary>
   await prisma.$transaction(async (tx) => {
     const country = profile.country ?? DEFAULT_COUNTRY;
     const currency = profile.currency ?? currencyForCountry(country);
-    const workspace = await tx.workspace.create({ data: { name, timezone: profile.timezone, country, currency } });
+    // A person's first space gets a Pro trial. Anyone who has been in a space before does not.
+    const previousSpaces = await tx.workspaceMember.count({ where: { userId } });
+    const trial =
+      previousSpaces === 0 ? { plan: "pro", planCycle: "TRIAL", planEndsAt: new Date(Date.now() + TRIAL_DAYS * 24 * 60 * 60 * 1000) } : {};
+    const workspace = await tx.workspace.create({ data: { name, timezone: profile.timezone, country, currency, ...trial } });
     await tx.workspaceMember.create({ data: { workspaceId: workspace.id, userId, status: "ACTIVE" } });
   });
 

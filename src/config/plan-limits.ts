@@ -30,6 +30,8 @@ export interface PlanLimits {
   astroChatSessionsPerDay: number;
   /** Confessions each person can save each calendar month (UTC). */
   confessionsPerMonth: number;
+  /** Party Room call minutes per rolling week for the couple space. */
+  partyMinutesPerWeek: number;
 }
 
 export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
@@ -48,6 +50,7 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
     scheduledLetters: false,
     astroChatSessionsPerDay: 3,
     confessionsPerMonth: 2,
+    partyMinutesPerWeek: 0,
   },
   pro: {
     notes: UNLIMITED,
@@ -64,6 +67,7 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
     scheduledLetters: true,
     astroChatSessionsPerDay: 30,
     confessionsPerMonth: 10,
+    partyMinutesPerWeek: 100,
   },
   max: {
     notes: UNLIMITED,
@@ -80,6 +84,7 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
     scheduledLetters: true,
     astroChatSessionsPerDay: UNLIMITED,
     confessionsPerMonth: UNLIMITED,
+    partyMinutesPerWeek: 500,
   },
 };
 

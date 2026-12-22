@@ -16,9 +16,9 @@ export function AuthShell({
   footer?: ReactNode;
 }) {
   return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-ld-surface px-5 py-14 text-ld-on-surface">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-ld-secondary-container/30 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-16 size-72 rounded-full bg-ld-tertiary-fixed/40 blur-3xl" />
+    <div className="site relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-background px-5 py-14 text-foreground">
+      <div aria-hidden="true" className="hero-aurora pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
       <AuthDoodles />
       <CoupleOnBench />
 
@@ -29,9 +29,9 @@ export function AuthShell({
           </Link>
         </div>
 
-        <main className="rounded-3xl bg-ld-surface-container-lowest p-7 shadow-[0_20px_50px_-10px_rgba(64,56,50,0.12)] sm:p-9">
+        <main className="rounded-3xl border border-border bg-card p-7 shadow-2xl shadow-tale-950/10 sm:p-9">
           <div className="mb-7 space-y-2 text-center">
-            <h1 className="font-display text-ld-headline-lg-mobile text-ld-on-surface md:text-ld-headline-lg">{title}</h1>
+            <h1 className="font-display text-[2.25rem] font-light leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[2.75rem]">{title}</h1>
             <p className="text-ld-body-sm text-ld-on-surface-variant">{description}</p>
           </div>
           {children}

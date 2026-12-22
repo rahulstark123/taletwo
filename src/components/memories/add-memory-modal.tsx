@@ -203,8 +203,8 @@ export function AddMemoryModal({ open, memory, onClose, onSaved }: AddMemoryModa
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6">
-      <button type="button" aria-label="Close without saving" onClick={onClose} disabled={saving} className="absolute inset-0 bg-ld-on-surface/30 backdrop-blur-[2px] animate-in fade-in duration-200" />
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-ld-surface shadow-[0_24px_64px_-24px_rgba(64,56,50,0.35)] animate-in slide-in-from-bottom-4 fade-in duration-300 sm:max-w-2xl sm:rounded-3xl">
+      <button type="button" aria-label="Close without saving" onClick={onClose} disabled={saving} className="absolute inset-0 bg-tale-950/40 backdrop-blur-[2px] animate-in fade-in duration-200" />
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-ld-surface shadow-2xl shadow-tale-950/15 animate-in slide-in-from-bottom-4 fade-in duration-300 sm:max-w-2xl sm:rounded-3xl">
         <header className="flex items-center justify-between gap-3 border-b border-ld-on-surface/10 px-6 py-4">
           <div>
             <h2 id={titleId} className="font-display text-ld-headline-md text-ld-on-surface">{memory ? "Edit this memory" : "Keep a new memory"}</h2>
@@ -401,7 +401,7 @@ export function AddMemoryModal({ open, memory, onClose, onSaved }: AddMemoryModa
 
         <footer className="flex items-center justify-between gap-3 border-t border-ld-on-surface/10 px-6 py-4">
           <span className="hidden text-ld-caption text-ld-on-surface-variant sm:inline">Ctrl + Enter to save</span>
-          <button type="button" onClick={save} disabled={!canSave} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50">
+          <button type="button" onClick={save} disabled={!canSave} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50">
             {saving ? "Saving…" : memory ? "Save changes" : "Keep this memory"}
           </button>
         </footer>

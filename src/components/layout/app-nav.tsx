@@ -24,7 +24,7 @@ function NavGroup({
 }) {
   return (
     <div className="space-y-1">
-      <p className="px-3 pb-1 text-eyebrow text-[11px]">{label}</p>
+      <p className="px-3 pb-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
       <ul className="space-y-0.5">
         {items.map((item) => {
           const active = isActivePath(pathname, item.href);
@@ -36,13 +36,13 @@ function NavGroup({
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group flex min-h-10 items-center gap-3 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground",
-                  active && "bg-surface-muted text-foreground shadow-soft"
+                  "group flex min-h-10 items-center gap-3 rounded-full px-3 text-sm font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                  active ? "bg-brand text-brand-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground"
                 )}
               >
                 <Icon
                   aria-hidden="true"
-                  className={cn("size-4 shrink-0", active ? "text-brand-primary" : "text-muted-foreground")}
+                  className={cn("size-4 shrink-0", active ? "text-current" : "text-brand")}
                 />
                 <span className="truncate">{item.label}</span>
                 {item.soon && (
@@ -57,7 +57,7 @@ function NavGroup({
   );
 }
 
-/** Full navigation: "Your space" and "Account" groups. Shared by the sidebar and the mobile drawer. */
+/** Full navigation: "Your space" and "Account" groups. Used by the sidebar. */
 export function AppNavList({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   return (

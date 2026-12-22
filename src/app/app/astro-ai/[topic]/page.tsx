@@ -54,7 +54,7 @@ export default async function AstroTopicPage({ params }: { params: Promise<{ top
       </header>
 
       {cost && (
-        <section aria-label="AI credits" className="flex flex-col gap-3 rounded-2xl bg-ld-surface-container-lowest p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <section aria-label="AI credits" className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-0.5">
             <p className="text-ld-label-md font-semibold text-ld-on-surface">Costs {cost.credits} AI credits per use</p>
             <p className="text-ld-caption text-ld-on-surface-variant">{cost.covers}.</p>
@@ -67,7 +67,7 @@ export default async function AstroTopicPage({ params }: { params: Promise<{ top
       {topic.slug === "numerology" && <NumerologyPanel />}
 
       {lockedTopic && (
-        <section className="space-y-4 rounded-3xl bg-ld-surface-container-lowest p-6 text-center shadow-sm sm:p-8">
+        <section className="space-y-4 rounded-3xl border border-border bg-card p-6 text-center sm:p-8">
           <h2 className="font-display text-ld-title-lg text-ld-on-surface">{topic.title} is a Pro feature</h2>
           <p className="text-ld-body-sm text-ld-on-surface-variant">Upgrade to Pro or Max to open partnership and finance topics in Astro AI.</p>
           <Link href="/app/subscriptions" className="inline-flex h-11 items-center rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary">See plans</Link>

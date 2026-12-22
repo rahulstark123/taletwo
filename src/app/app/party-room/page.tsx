@@ -1,60 +1,36 @@
 import type { Metadata } from "next";
-import { Clapperboard, Film, MessageCircleHeart, Sparkles, Tv, Users } from "lucide-react";
+import { connection } from "next/server";
+import { redirect } from "next/navigation";
+import { PartyRoom } from "@/components/party/party-room";
+import { getCurrentUser } from "@/server/authorization/session";
+import { prisma } from "@/lib/prisma";
+import { getActiveWorkspaceForUser } from "@/server/services/workspaces";
 
 export const metadata: Metadata = {
   title: "Party Room",
   robots: { index: false, follow: false },
 };
 
-const COMING = [
-  { icon: Tv, title: "Watch together", body: "Open a YouTube video and play it in sync for both of you, so you press play and pause together." },
-  { icon: Film, title: "Movie nights, long distance", body: "Watch a film side by side even when you are in different cities or countries." },
-  { icon: MessageCircleHeart, title: "Chat as you watch", body: "Send quick reactions and short messages while the video plays, without leaving the room." },
-  { icon: Users, title: "Private, for two", body: "Only the two partners in your space can join a room. Nobody else can see or enter it." },
-];
+/** Party Room: watch a YouTube video on the big screen and call your partner from the side panel. */
+export default async function PartyRoomPage() {
+  await connection();
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  const [space, me] = await Promise.all([
+    getActiveWorkspaceForUser(user.id),
+    prisma.userProfile.findUnique({ where: { id: user.id }, select: { displayName: true } }),
+  ]);
+  const partner = space?.members.find((m) => m.userId !== user.id);
+  const callsReady = Boolean(process.env.AGORA_APP_ID && process.env.AGORA_APP_CERTIFICATE);
 
-/** The Party Room is planned but not released yet, so this page explains what is coming. */
-export default function PartyRoomPage() {
   return (
-    <div className="mx-auto max-w-4xl space-y-10">
-      <section aria-labelledby="party-soon" className="relative overflow-hidden rounded-3xl bg-ld-surface-container-lowest px-6 py-14 text-center shadow-sm sm:px-12">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 size-64 rounded-full bg-ld-secondary-container/40 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-10 size-64 rounded-full bg-ld-tertiary-fixed/50 blur-3xl" />
-        <div className="relative flex flex-col items-center gap-5">
-          <span className="inline-flex items-center gap-2 rounded-full bg-ld-tertiary-fixed/60 px-4 py-1.5 text-ld-label-sm font-semibold text-ld-on-tertiary-fixed-variant">
-            <Sparkles className="size-4" aria-hidden="true" />
-            Coming soon
-          </span>
-          <span className="flex size-16 items-center justify-center rounded-full bg-ld-secondary-container/50 text-ld-primary">
-            <Clapperboard className="size-7" aria-hidden="true" />
-          </span>
-          <div className="space-y-3">
-            <h1 id="party-soon" className="font-display text-ld-headline-xl-mobile text-ld-on-surface md:text-ld-headline-lg">
-              Your Party Room is on its way.
-            </h1>
-            <p className="mx-auto max-w-xl text-ld-body-md text-ld-on-surface-variant">
-              Watch a film or a video together, even when you are far apart. Press play at the same moment and talk through the scenes as they happen.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="party-what" className="space-y-5">
-        <h2 id="party-what" className="font-display text-ld-headline-md text-ld-on-surface">What is coming</h2>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {COMING.map((item) => (
-            <li key={item.title} className="flex gap-4 rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ld-secondary-container/40 text-ld-primary">
-                <item.icon className="size-5" aria-hidden="true" />
-              </span>
-              <div className="space-y-1">
-                <h3 className="text-ld-title-md font-semibold text-ld-on-surface">{item.title}</h3>
-                <p className="text-ld-body-sm text-ld-on-surface-variant">{item.body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <div className="space-y-8">
+      <header className="max-w-2xl space-y-2">
+        <p className="text-ld-body-md text-ld-on-surface-variant">
+          A room for the two of you. Watch a video on the big screen and talk with each other on the side.
+        </p>
+      </header>
+      <PartyRoom selfName={me?.displayName ?? "You"} partnerName={partner?.displayName ?? "your partner"} callsReady={callsReady} />
     </div>
   );
 }

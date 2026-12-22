@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookHeart, Check, Feather, Lock, UserPlus, type LucideIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { PageHeader } from "@/components/shared/page-header";
+import { BookHeart, Check, Feather, Lock, UserPlus, type LucideIcon } from "lucide-react";
+import { FaqSection } from "@/components/landing/faq";
+import { NameBand } from "@/components/landing/story";
+import { CtaBanner } from "@/components/site/cta-banner";
+import { PageHero } from "@/components/site/page-hero";
+import { Reveal } from "@/components/site/reveal";
+import { SectionHeading } from "@/components/site/section-heading";
 
 export const metadata: Metadata = {
   title: "How TaleTwo works: a private app for couples in 3 steps",
@@ -78,93 +82,72 @@ const QUESTIONS = [
 
 export default function HowItWorksPage() {
   return (
-    <div className="mx-auto max-w-5xl space-y-20 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <PageHeader
+    <>
+      <PageHero
         eyebrow="How it works"
         title="From first sign-up to a shared story."
-        description="Three simple steps. The whole setup takes a few minutes, and everything after that is yours to build at your own pace."
+        description="Three simple steps. The setup takes a few minutes, and everything after that is yours to build at your own pace."
       />
 
-      <section aria-label="Setup steps" className="grid gap-8 md:grid-cols-[minmax(0,1fr)]">
-        <ol className="relative space-y-10 md:before:absolute md:before:left-[2.1rem] md:before:top-6 md:before:bottom-6 md:before:w-px md:before:bg-border">
-          {STEPS.map((step, i) => (
-            <li key={step.title} className="relative grid gap-5 md:grid-cols-[auto_minmax(0,1fr)] md:gap-8">
-              <div className="flex items-center gap-4 md:flex-col md:items-center md:gap-2">
-                <span className="relative z-10 flex size-[4.2rem] items-center justify-center rounded-full border border-border bg-surface text-brand-primary shadow-soft">
-                  <step.icon className="size-6" aria-hidden="true" />
-                </span>
-                <span className="font-display text-3xl text-brand-accent md:hidden">0{i + 1}</span>
-              </div>
-              <div className="surface-card space-y-4 p-7 sm:p-8">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h2 className="text-card-title text-foreground">
-                    <span className="mr-2 hidden font-display text-brand-accent md:inline">0{i + 1}</span>
-                    {step.title}
-                  </h2>
+      <section aria-label="Setup steps" className="py-20 sm:py-28">
+        <ol className="mx-auto max-w-6xl divide-y divide-border border-y border-border px-4 sm:px-6">
+          {STEPS.map((step, index) => (
+            <li key={step.title}>
+              <Reveal className="grid gap-8 py-14 md:grid-cols-[1fr_1.2fr] md:gap-16 sm:py-20">
+                <div>
+                  <div className="flex items-center gap-4">
+                    <span className="flex size-12 items-center justify-center rounded-full bg-brand text-sm font-semibold text-brand-foreground shadow-md">0{index + 1}</span>
+                    <step.icon className="size-6 text-brand" aria-hidden="true" />
+                  </div>
+                  <h2 className="mt-6 text-balance font-display text-4xl font-light leading-[1.1] tracking-[-0.02em] text-foreground sm:text-5xl">{step.title}</h2>
                 </div>
-                <p className="text-base leading-relaxed text-foreground">{step.summary}</p>
-                <ul className="space-y-3 border-t border-border pt-5">
-                  {step.points.map((point) => (
-                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
-                      <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <div>
+                  <p className="text-pretty text-xl leading-relaxed text-foreground">{step.summary}</p>
+                  <ul className="mt-6">
+                    {step.points.map((point) => (
+                      <li key={point} className="flex items-start gap-3 border-t border-border py-3.5 leading-relaxed text-muted-foreground">
+                        <Check className="mt-1 size-4 shrink-0 text-brand" aria-hidden="true" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
             </li>
           ))}
         </ol>
       </section>
 
-      <section aria-labelledby="first-week" className="space-y-8">
-        <div className="space-y-2 text-center">
-          <h2 id="first-week" className="text-section-title text-foreground">Your first week, simply</h2>
-          <p className="text-muted-foreground">Small steps that make the space feel like yours from day one.</p>
-        </div>
-        <ul className="grid gap-5 sm:grid-cols-2">
-          {FIRST_WEEK.map((item) => (
-            <li key={item.title} className="surface-card p-6">
-              <p className="text-card-title text-foreground">{item.title}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <NameBand />
 
-      <section aria-labelledby="private" className="flex flex-col items-start gap-4 rounded-card border border-border bg-surface p-8 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-10">
-        <div className="flex items-start gap-4">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-accent/25 text-brand-primary">
-            <Lock className="size-5" aria-hidden="true" />
-          </span>
-          <div className="space-y-1">
-            <h2 id="private" className="text-card-title text-foreground">Only the two of you can see it</h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Your photos, notes and letters are shared only inside your couple space. Read how we protect them in our{" "}
-              <Link href="/privacy" className="text-brand-primary underline underline-offset-4">Privacy Policy</Link>.
-            </p>
-          </div>
+      <section id="first-week" className="bg-muted/60 py-28 sm:py-36">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading eyebrow="Getting started" title="Your first week, simply." description="Small steps that make the space feel like yours from day one." />
+          <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FIRST_WEEK.map((item, index) => (
+              <li key={item.title} className="rounded-2xl border border-border bg-card p-7 shadow-sm">
+                <span className="font-display text-4xl font-light text-brand">{index + 1}</span>
+                <h3 className="mt-5 font-semibold text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-12 flex max-w-2xl items-start gap-3 text-base leading-relaxed text-muted-foreground">
+            <Lock className="mt-1 size-5 shrink-0 text-brand" aria-hidden="true" />
+            <span>
+              Only the two of you can see it. Your photos, notes and letters are shared only inside your couple space. Read
+              how we protect them in our{" "}
+              <Link href="/privacy" className="font-medium text-foreground underline decoration-brand decoration-2 underline-offset-4">
+                Privacy Policy
+              </Link>
+              .
+            </span>
+          </p>
         </div>
       </section>
 
-      <section aria-labelledby="questions" className="mx-auto max-w-3xl space-y-6">
-        <h2 id="questions" className="text-section-title text-center text-foreground">Quick answers</h2>
-        <dl className="space-y-4">
-          {QUESTIONS.map((item) => (
-            <div key={item.q} className="surface-card p-6">
-              <dt className="text-card-title text-foreground">{item.q}</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.a}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <div className="flex flex-col items-center gap-4 text-center">
-        <p className="text-muted-foreground">Ready when you are.</p>
-        <Button size="lg" render={<Link href="/signup" />}>
-          Create Your Space <ArrowRight className="size-4" aria-hidden="true" />
-        </Button>
-      </div>
-    </div>
+      <FaqSection faqs={QUESTIONS} title="Quick answers." id="questions" />
+      <CtaBanner title="Ready when you are." />
+    </>
   );
 }

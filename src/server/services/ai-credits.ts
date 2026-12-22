@@ -29,9 +29,9 @@ async function currentPlanFor(userId: string): Promise<PlanId> {
     select: { workspaceId: true },
   });
   if (!membership) return "free";
-  const sub = await prisma.subscription.findUnique({ where: { workspaceId: membership.workspaceId } });
-  if (!sub || sub.currentPeriodEnd.getTime() <= Date.now()) return "free";
-  return sub.plan as PlanId;
+  const space = await prisma.workspace.findUnique({ where: { id: membership.workspaceId }, select: { plan: true, planEndsAt: true } });
+  if (!space || !space.planEndsAt || space.planEndsAt.getTime() <= Date.now()) return "free";
+  return space.plan as PlanId;
 }
 
 function addOneMonth(from: Date): Date {

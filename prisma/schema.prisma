@@ -65,6 +65,9 @@ model UserProfile {
   lettersSent     Letter[]        @relation("LetterSender")
   lettersReceived Letter[]        @relation("LetterRecipient")
   confessionsWritten Confession[] @relation("ConfessionAuthor")
+  partyCallsStarted  PartyCall[]  @relation("PartyCaller")
+  partyVideosShared  PartyRoom[]  @relation("PartyRoomSharer")
+  partyMessagesSent  PartyMessage[] @relation("PartyMessageSender")
   specialDays     SpecialDay[]    @relation("SpecialDayCreator")
   calendarEvents  CalendarEvent[]  @relation("CalendarEventCreator")
   supportRequests SupportRequest[] @relation("SupportRequestAuthor")
@@ -102,6 +105,10 @@ model Workspace {
   spaceCode     String?    @unique @db.VarChar(6)
   country       String     @default("IN") @db.Char(2)
   currency      String     @default("INR") @db.VarChar(3)
+  /// The plan this space is on, read by every plan check. planEndsAt in the past means Free.
+  plan          String     @default("free") @db.VarChar(16)
+  planCycle     String?    @db.VarChar(8)
+  planEndsAt    DateTime?  @db.Timestamptz(3)
   questionReveal QuestionRevealMode @default(WHEN_BOTH_ANSWER)
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
@@ -116,6 +123,9 @@ model Workspace {
   letters     Letter[]
   astroReadings AstroReading[]
   confessions   Confession[]
+  partyCalls    PartyCall[]
+  partyMessages PartyMessage[]
+  partyRoom     PartyRoom?
   specialDays SpecialDay[]
   calendarEvents CalendarEvent[]
   subscription   Subscription?
@@ -701,4 +711,54 @@ model Confession {
   @@index([workspaceId, deletedAt, createdAt])
   @@index([authorId])
   @@map("confessions")
+}
+
+/// One "call your partner" request in the Party Room. The partner sees it as an incoming call until it ends.
+model PartyCall {
+  id          String    @id @default(uuid()) @db.Uuid
+  workspaceId Int
+  callerId    String    @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  endedAt     DateTime? @db.Timestamptz(3)
+  /// When the partner joined the call. Null while the request is still ringing.
+  joinedAt    DateTime? @db.Timestamptz(3)
+
+  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  caller    UserProfile @relation("PartyCaller", fields: [callerId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+  @@map("party_calls")
+}
+
+/// The video currently shared in a couple's Party Room. Both partners see the same link.
+model PartyRoom {
+  workspaceId Int       @id
+  /// The pasted link as entered. Null when no video is shared.
+  videoUrl    String?   @db.Text
+  /// Last play or pause for a direct video file: "playing" or "paused", the position in seconds, and when it was set.
+  playbackState    String?   @db.VarChar(10)
+  playbackPosition Float?
+  playbackAt       DateTime? @db.Timestamptz(3)
+  sharedById  String?   @db.Uuid
+  updatedAt   DateTime  @updatedAt @db.Timestamptz(3)
+
+  workspace Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  sharedBy  UserProfile? @relation("PartyRoomSharer", fields: [sharedById], references: [id], onDelete: SetNull)
+
+  @@map("party_rooms")
+}
+
+/// A text message between the two partners in the Party Room chat.
+model PartyMessage {
+  id          String   @id @default(uuid()) @db.Uuid
+  workspaceId Int
+  senderId    String   @db.Uuid
+  body        String   @db.VarChar(1000)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  sender    UserProfile @relation("PartyMessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+  @@map("party_messages")
 }

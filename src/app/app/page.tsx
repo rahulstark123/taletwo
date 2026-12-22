@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { HomeHeader } from "@/components/home/home-header";
+import { QuickTiles } from "@/components/home/quick-tiles";
 import {
   AnniversaryCard,
   BucketListProgressCard,
@@ -32,7 +33,7 @@ export default async function DashboardPage() {
   const partnerName = couple.partner?.displayName ?? "Your partner";
 
   return (
-    <div className="space-y-8 md:space-y-10">
+    <div className="space-y-5">
       <HomeHeader
         name={couple.me.displayName}
         initial={couple.me.initials}
@@ -44,8 +45,10 @@ export default async function DashboardPage() {
 
       {couple.memberCount < 2 && <AddPartnerCard />}
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+      <QuickTiles />
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="lg:col-span-7 [&>section]:h-full">
           <RecentMemoriesCard memories={data.memories} />
         </div>
         <div className="grid min-w-0 grid-cols-1 gap-8 lg:col-span-5">
@@ -58,7 +61,7 @@ export default async function DashboardPage() {
           />
         </div>
 
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 [&>section]:h-full">
           {data.nextAnniversary ? (
             <AnniversaryCard
               label={data.nextAnniversary.label}
@@ -71,17 +74,17 @@ export default async function DashboardPage() {
             <NoSpecialDayCard />
           )}
         </div>
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 [&>section]:h-full">
           <RecentNotesCard notes={data.notes} />
         </div>
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 [&>section]:h-full">
           <UpcomingPlansCard plans={data.upcomingPlans} timezone={timezone} />
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 [&>section]:h-full">
           <BucketListProgressCard total={data.bucket.total} completed={data.bucket.completed} nextItems={data.bucket.nextItems} />
         </div>
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 [&>section]:h-full">
           <RecentActivityCard items={data.activity} timezone={timezone} />
         </div>
       </div>

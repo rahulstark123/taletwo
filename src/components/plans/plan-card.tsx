@@ -16,6 +16,7 @@ export function money(value: number, currency: string) {
 /** Friendly "in 3 days" / "tomorrow" / "today" for a start time, or null when it has passed. */
 export function countdownLabel(startsAt: string | null, now: number): string | null {
   if (!startsAt) return null;
+  if (now === 0) return "coming up"; // the clock starts after the page loads
   const diff = new Date(startsAt).getTime() - now;
   if (diff < 0) return null;
   const hours = diff / 3_600_000;
@@ -50,7 +51,7 @@ export function PlanCard({ plan, currency, now, onOpen, onMarkDone, onReopen, on
     <article
       aria-busy={pending}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-3xl bg-ld-surface-container-lowest shadow-sm ring-1 ring-ld-on-surface/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-24px_rgba(64,56,50,0.4)]",
+        "group flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-tale-950/15",
         pending && "opacity-70",
         isDone && "opacity-85"
       )}
@@ -65,7 +66,7 @@ export function PlanCard({ plan, currency, now, onOpen, onMarkDone, onReopen, on
             {plan.audience === "FAMILY" && (
               <span className="rounded-full bg-ld-tertiary/90 px-2.5 py-1 text-[11px] font-semibold text-ld-on-tertiary">Family</span>
             )}
-            <span className={cn("rounded-full px-2.5 py-1 text-[11px] font-semibold", isDone ? "bg-ld-on-surface text-ld-surface" : "bg-ld-surface/80 text-ld-on-surface")}>
+            <span className={cn("rounded-full px-2.5 py-1 text-[11px] font-semibold", isDone ? "bg-brand text-brand-foreground" : "bg-ld-surface/80 text-ld-on-surface")}>
               {STATUS_LABEL[plan.status]}
             </span>
           </div>

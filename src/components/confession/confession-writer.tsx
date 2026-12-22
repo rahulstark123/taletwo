@@ -171,7 +171,7 @@ export function ConfessionWriter({ partnerName, onClose, onSaved }: { partnerNam
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6">
-      <button type="button" aria-label="Close without saving" onClick={() => !saving && onClose()} className="absolute inset-0 bg-ld-on-surface/30 backdrop-blur-[2px]" />
+      <button type="button" aria-label="Close without saving" onClick={() => !saving && onClose()} className="absolute inset-0 bg-tale-950/40 backdrop-blur-[2px]" />
       <div role="dialog" aria-modal="true" aria-labelledby="writer-title" className="relative flex max-h-[94dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-ld-surface shadow-xl sm:rounded-3xl">
         <header className="flex items-start justify-between gap-3 border-b border-ld-on-surface/10 px-6 py-4">
           <div>
@@ -272,7 +272,7 @@ export function ConfessionWriter({ partnerName, onClose, onSaved }: { partnerNam
 
         <footer className="flex items-center justify-between gap-3 border-t border-ld-on-surface/10 px-6 py-4">
           <span className="hidden text-ld-caption text-ld-on-surface-variant sm:inline">Sealed on this device before it is saved.</span>
-          <button type="button" onClick={save} disabled={!canSave} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50">
+          <button type="button" onClick={save} disabled={!canSave} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50">
             <Lock className="size-4" aria-hidden="true" />
             {saving ? "Locking…" : "Lock and save"}
           </button>

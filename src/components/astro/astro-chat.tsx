@@ -85,7 +85,7 @@ export function AstroChat({ samples }: { samples: string[] }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <section className="flex h-[640px] max-h-[75vh] min-h-[460px] flex-col overflow-hidden rounded-3xl bg-ld-surface-container-lowest shadow-sm">
+      <section className="flex h-[640px] max-h-[75vh] min-h-[460px] flex-col overflow-hidden rounded-3xl border border-border bg-card">
         <div className="flex items-center justify-between gap-3 border-b border-ld-outline-variant/40 px-6 py-3">
           <p className="text-ld-caption text-ld-on-surface-variant" aria-live="polite">
             {turns.length === 0 ? `New session. The first question costs ${AI_FEATURE_COSTS.chat.credits} credits.` : `${userQuestions} of ${ASTRO_CHAT_QUESTIONS_PER_SESSION} questions in this session`}
@@ -164,7 +164,7 @@ export function AstroChat({ samples }: { samples: string[] }) {
           <button
             type="submit"
             disabled={sessionFull || sending || question.trim() === ""}
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-ld-primary px-4 text-ld-label-sm text-ld-on-primary transition-opacity disabled:opacity-50"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-4 text-ld-label-sm text-ld-on-primary transition-opacity disabled:opacity-50"
           >
             <Send className="size-4" aria-hidden="true" />
             Send
@@ -172,7 +172,7 @@ export function AstroChat({ samples }: { samples: string[] }) {
         </form>
       </section>
 
-      <aside className="space-y-4 rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm">
+      <aside className="space-y-4 rounded-3xl border border-border bg-card p-6">
         <h2 className="font-display text-ld-title-lg text-ld-on-surface">Birth details</h2>
         <p className="text-ld-body-sm text-ld-on-surface-variant">Used for Vedic (Indian) astrology. Time matters most for the Moon sign and houses.</p>
         <div className="space-y-3">

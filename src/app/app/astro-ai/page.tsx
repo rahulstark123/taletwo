@@ -5,6 +5,8 @@ import { AlertTriangle, ArrowRight, Sparkles } from "lucide-react";
 import { ASTRO_TOPICS } from "@/components/astro/astro-topics";
 import { CreditsChip } from "@/components/astro/credits-chip";
 import { AI_FEATURE_COSTS, SIGNUP_AI_CREDITS, type AiFeature } from "@/config/ai-credits";
+import { TONES } from "@/config/rooms";
+import { cn } from "@/lib/utils";
 import { requireVerifiedUser } from "@/server/authorization/session";
 import { getBalance } from "@/server/services/ai-credits";
 
@@ -21,7 +23,7 @@ export default async function AstroAiPage() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-ld-surface-container-lowest p-7 shadow-sm sm:p-10">
+      <section className="relative overflow-hidden rounded-3xl border border-border bg-card p-7 sm:p-10">
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-ld-secondary-container/40 blur-3xl" />
         <div className="relative grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:items-center">
           <div className="space-y-3">
@@ -47,16 +49,14 @@ export default async function AstroAiPage() {
       </section>
 
       <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" aria-label="Astro AI topics">
-        {ASTRO_TOPICS.map((t) => {
+        {ASTRO_TOPICS.map((t, index) => {
           const cost = AI_FEATURE_COSTS[t.slug as AiFeature]?.credits ?? 0;
           return (
             <li key={t.slug}>
-              <Link href={`/app/astro-ai/${t.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-ld-surface-container-lowest shadow-sm ring-1 ring-ld-on-surface/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_44px_-24px_rgba(64,56,50,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ld-primary">
-                <div className={`flex h-24 items-center justify-between bg-gradient-to-br px-6 ${t.cover}`}>
-                  <span className="flex size-12 items-center justify-center rounded-2xl bg-ld-surface/80 text-ld-primary shadow-sm">
-                    <t.icon className="size-6" aria-hidden="true" />
-                  </span>
-                  <span className={`rounded-full px-3 py-1 text-[11px] font-semibold ${t.status === "preview" ? "bg-ld-on-surface text-ld-surface" : "bg-ld-surface/80 text-ld-on-surface-variant"}`}>
+              <Link href={`/app/astro-ai/${t.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-tale-950/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-ld-primary">
+                <div className={cn("flex h-28 items-start justify-between p-5", TONES[index % TONES.length].bg, TONES[index % TONES.length].text)}>
+                  <t.icon className="size-8" strokeWidth={1.5} aria-hidden="true" />
+                  <span className="rounded-full border border-current/40 px-3 py-1 text-xs font-medium">
                     {t.status === "preview" ? "Preview" : "Soon"}
                   </span>
                 </div>

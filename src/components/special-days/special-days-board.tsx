@@ -123,7 +123,7 @@ export function SpecialDaysBoard({ initial }: { initial: SpecialDaysPayload }) {
         <p className="max-w-xl text-ld-body-md text-ld-on-surface-variant">
           Anniversaries, birthdays and the days that started it all. Count them down together, and never miss one.
         </p>
-        <button type="button" onClick={() => openEditor(null)} className="hidden h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant lg:inline-flex">
+        <button type="button" onClick={() => openEditor(null)} className="hidden h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant lg:inline-flex">
           <Plus className="size-5" aria-hidden="true" />
           Mark a special day
         </button>
@@ -189,7 +189,7 @@ export function SpecialDaysBoard({ initial }: { initial: SpecialDaysPayload }) {
                 {past.map(({ day, n }) => {
                   const s = KIND_STYLES[day.kind];
                   return (
-                    <li key={day.id} className="relative flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ld-surface-container-lowest p-4 shadow-sm">
+                    <li key={day.id} className="relative flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4">
                       <span aria-hidden="true" className="absolute -left-[31px] top-6 size-3 rounded-full bg-ld-primary-container ring-4 ring-ld-surface" />
                       <div className="flex min-w-0 items-center gap-3">
                         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ld-surface-container text-ld-primary">
@@ -213,7 +213,7 @@ export function SpecialDaysBoard({ initial }: { initial: SpecialDaysPayload }) {
         </>
       )}
 
-      <button type="button" onClick={() => openEditor(null)} aria-label="Mark a special day" className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-[0_12px_30px_-8px_rgba(201,126,139,0.7)] transition-transform active:scale-95 lg:hidden">
+      <button type="button" onClick={() => openEditor(null)} aria-label="Mark a special day" className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-xl shadow-tale-950/25 transition-transform active:scale-95 lg:hidden">
         <Plus className="size-6" aria-hidden="true" />
       </button>
 
@@ -221,7 +221,7 @@ export function SpecialDaysBoard({ initial }: { initial: SpecialDaysPayload }) {
 
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[95] flex flex-col items-center gap-2 px-4 lg:bottom-6">
         {toasts.map((t) => (
-          <div key={t.id} role="status" className="pointer-events-auto flex max-w-md items-center gap-4 rounded-full bg-ld-on-surface px-5 py-3 text-ld-body-sm text-ld-surface shadow-[0_16px_40px_-16px_rgba(33,26,21,0.6)] animate-in fade-in slide-in-from-bottom-2 duration-300">
+          <div key={t.id} role="status" className="pointer-events-auto flex max-w-md items-center gap-4 rounded-full bg-tale-950 px-5 py-3 text-ld-body-sm text-white shadow-2xl shadow-tale-950/15 animate-in fade-in slide-in-from-bottom-2 duration-300">
             <Sparkles className="size-4 shrink-0 text-ld-primary-container" aria-hidden="true" />
             <span className="min-w-0 flex-1 truncate">{t.message}</span>
             {t.action && (
@@ -240,8 +240,8 @@ export function SpecialDaysBoard({ initial }: { initial: SpecialDaysPayload }) {
 function NextUp({ hero, now, timezone, onEdit }: { hero: { day: SpecialDayDTO; n: number } | null; now: number; timezone: string; onEdit: () => void }) {
   if (!hero) {
     return (
-      <section aria-labelledby="next-special" className="flex flex-col justify-center rounded-3xl bg-ld-surface-container-lowest p-7 shadow-sm">
-        <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">Next up</p>
+      <section aria-labelledby="next-special" className="flex flex-col justify-center rounded-3xl border border-border bg-card p-7">
+        <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">Next up</p>
         <h2 id="next-special" className="mt-2 font-display text-ld-headline-md text-ld-on-surface">Nothing coming up.</h2>
         <p className="mt-2 text-ld-body-sm text-ld-on-surface-variant">Add your anniversary or a birthday, and the countdown starts here.</p>
       </section>
@@ -251,11 +251,11 @@ function NextUp({ hero, now, timezone, onEdit }: { hero: { day: SpecialDayDTO; n
   const s = KIND_STYLES[day.kind];
   const label = ordinalLabel(day, now, timezone);
   return (
-    <section aria-labelledby="next-special" className={cn("relative flex flex-col gap-5 overflow-hidden rounded-3xl bg-gradient-to-br p-7 shadow-sm", s.cover)}>
+    <section aria-labelledby="next-special" className={cn("relative flex flex-col gap-5 overflow-hidden rounded-3xl bg-gradient-to-br p-7", s.cover)}>
       <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-14 size-56 rounded-full bg-ld-surface/40 blur-2xl" />
       <div className="relative flex items-start justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">Next up · {s.short}</p>
+          <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">Next up · {s.short}</p>
           <h2 id="next-special" className="font-display text-ld-headline-md text-ld-on-surface sm:text-ld-headline-lg">{day.title}</h2>
           {label && <p className="text-ld-body-sm text-ld-on-surface-variant">{label}</p>}
         </div>
@@ -264,14 +264,14 @@ function NextUp({ hero, now, timezone, onEdit }: { hero: { day: SpecialDayDTO; n
         </button>
       </div>
       <div className="relative flex items-end gap-4">
-        <span className="font-display text-[64px] leading-none tabular-nums text-ld-on-surface">{n === 0 ? "Today" : n}</span>
+        <span className="font-display text-[64px] leading-none tabular-nums text-ld-on-surface font-light tracking-[-0.02em]">{n === 0 ? "Today" : n}</span>
         {n > 0 && <span className="mb-2 text-ld-body-sm text-ld-on-surface-variant">{n === 1 ? "day to go" : "days to go"}</span>}
       </div>
       <ul className="relative flex flex-wrap gap-2 text-ld-caption text-ld-on-surface-variant">
         <li className="inline-flex items-center gap-1.5 rounded-full bg-ld-surface/70 px-3 py-1"><CalendarHeart className="size-3.5" aria-hidden="true" />{shortDate(nextDate(day, now, timezone))}</li>
         <li className="inline-flex items-center gap-1.5 rounded-full bg-ld-surface/70 px-3 py-1"><Bell className="size-3.5" aria-hidden="true" />{REMINDER_LABEL[day.reminder]}</li>
       </ul>
-      <Link href="/app/plans" className="relative inline-flex h-10 w-fit items-center gap-2 rounded-full bg-ld-on-surface px-4 text-ld-label-sm text-ld-surface hover:bg-ld-on-surface/85">
+      <Link href="/app/plans" className="relative inline-flex h-10 w-fit items-center gap-2 rounded-full bg-brand px-4 text-ld-label-sm text-brand-foreground hover:bg-brand/90">
         Plan something for it
         <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
@@ -284,13 +284,13 @@ function DayCard({ day, n, timezone, now, onEdit, onDelete }: { day: SpecialDayD
   const label = ordinalLabel(day, now, timezone);
   const pending = day.id.startsWith("tmp-");
   return (
-    <article aria-busy={pending} className={cn("flex flex-col overflow-hidden rounded-3xl bg-ld-surface-container-lowest shadow-sm ring-1 ring-ld-on-surface/5 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-24px_rgba(64,56,50,0.4)]", pending && "opacity-70")}>
+    <article aria-busy={pending} className={cn("flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-tale-950/15", pending && "opacity-70")}>
       <div className={cn("flex h-20 items-center justify-between bg-gradient-to-br px-5", s.cover)}>
         <span className="inline-flex items-center gap-2 rounded-full bg-ld-surface/80 px-3 py-1 text-ld-caption font-medium text-ld-on-surface">
           <s.icon className="size-3.5 text-ld-primary" aria-hidden="true" />
           {s.short}
         </span>
-        <span className="rounded-full bg-ld-on-surface px-3 py-1 text-[11px] font-semibold tabular-nums text-ld-surface">{relativeDays(n)}</span>
+        <span className="rounded-full bg-brand px-3 py-1 text-[11px] font-semibold tabular-nums text-brand-foreground">{relativeDays(n)}</span>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
         <h3 className="font-display text-ld-title-lg leading-snug text-ld-on-surface">{day.title}</h3>
@@ -313,7 +313,7 @@ function DayCard({ day, n, timezone, now, onEdit, onDelete }: { day: SpecialDayD
 
 function Stat({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
-    <div className="flex flex-col justify-between gap-3 rounded-3xl bg-ld-surface-container-lowest p-5 shadow-sm">
+    <div className="flex flex-col justify-between gap-3 rounded-3xl border border-border bg-card p-5">
       <CalendarHeart className="size-4 text-ld-primary" aria-hidden="true" />
       <div>
         <p className="font-display text-ld-headline-md tabular-nums text-ld-on-surface">{value}</p>
@@ -326,7 +326,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint: stri
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" aria-pressed={active} onClick={onClick} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-ld-caption transition-colors", active ? "bg-ld-on-surface text-ld-surface" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}>
+    <button type="button" aria-pressed={active} onClick={onClick} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-ld-caption transition-colors", active ? "bg-brand text-brand-foreground" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}>
       {children}
       {active && <X className="size-3 hidden" aria-hidden="true" />}
     </button>
@@ -335,7 +335,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 
 function EmptyDays({ onAdd }: { onAdd: () => void }) {
   return (
-    <section aria-labelledby="days-empty" className="relative overflow-hidden rounded-3xl bg-ld-surface-container-lowest px-6 py-16 text-center shadow-sm">
+    <section aria-labelledby="days-empty" className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center">
       <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 size-64 rounded-full bg-ld-secondary-container/40 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-10 size-64 rounded-full bg-ld-tertiary-fixed/50 blur-3xl" />
       <div className="relative flex flex-col items-center gap-5">
@@ -348,7 +348,7 @@ function EmptyDays({ onAdd }: { onAdd: () => void }) {
             Start with your anniversary. Add birthdays and the day you first met, and TaleTwo counts the days for you.
           </p>
         </div>
-        <button type="button" onClick={onAdd} className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant">
+        <button type="button" onClick={onAdd} className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant">
           <Plus className="size-5" aria-hidden="true" />
           Mark your first special day
         </button>

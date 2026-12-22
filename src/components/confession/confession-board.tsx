@@ -123,7 +123,7 @@ export function ConfessionBoard({ initial, partnerName, usage }: { initial: Conf
         <button
           type="button"
           onClick={() => setWriting(true)}
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant"
         >
           <Plus className="size-5" aria-hidden="true" />
           Write a confession
@@ -153,7 +153,7 @@ export function ConfessionBoard({ initial, partnerName, usage }: { initial: Conf
                   setError(null);
                   setPassword("");
                 }}
-                className="group flex h-full w-full flex-col gap-4 rounded-3xl bg-ld-surface-container-lowest p-6 text-left shadow-sm ring-1 ring-ld-on-surface/5 transition-all hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ld-primary"
+                className="group flex h-full w-full flex-col gap-4 rounded-3xl border border-border bg-card p-6 text-left transition-all hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ld-primary"
               >
                 <span className="flex items-center justify-between gap-3">
                   <span className="flex size-11 items-center justify-center rounded-2xl bg-ld-surface-container text-ld-primary">
@@ -183,7 +183,7 @@ export function ConfessionBoard({ initial, partnerName, usage }: { initial: Conf
 
       {/* Password prompt */}
       {locked && (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-ld-on-surface/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && !busy && setLocked(null)}>
+        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-tale-950/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && !busy && setLocked(null)}>
           <form onSubmit={unlock} role="dialog" aria-modal="true" aria-labelledby="unlock-title" className="w-full max-w-md space-y-5 rounded-t-3xl bg-ld-surface p-6 shadow-xl sm:rounded-3xl sm:p-8">
             <div className="flex items-start gap-3">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-ld-surface-container text-ld-primary">
@@ -214,7 +214,7 @@ export function ConfessionBoard({ initial, partnerName, usage }: { initial: Conf
 
       {/* Opened confession. Plaintext lives only in this component state and is cleared on close. */}
       {opened && (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-ld-on-surface/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && closeOpened()}>
+        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-tale-950/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && closeOpened()}>
           <article role="dialog" aria-modal="true" aria-labelledby="opened-title" className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-ld-surface shadow-xl sm:rounded-3xl">
             <header className="flex items-start justify-between gap-4 border-b border-ld-on-surface/10 px-6 py-4">
               <div className="min-w-0">

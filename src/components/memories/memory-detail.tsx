@@ -71,7 +71,7 @@ export function MemoryDetail({ initial, workspaceId }: { initial: MemoryDTO; wor
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         {/* Viewer */}
         <section aria-label="Photos" className="space-y-3">
-          <div className="relative overflow-hidden rounded-3xl bg-ld-on-surface shadow-[0_24px_60px_-28px_rgba(33,26,21,0.6)]">
+          <div className="relative overflow-hidden rounded-3xl bg-tale-950 shadow-2xl shadow-tale-950/15">
             {current?.url ? (
               // eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL from private storage
               <img key={current.id} src={current.url} alt={`${memory.title}, photo ${index + 1} of ${photos.length}`} className="max-h-[70dvh] w-full object-contain animate-in fade-in duration-500" />
@@ -107,7 +107,7 @@ export function MemoryDetail({ initial, workspaceId }: { initial: MemoryDTO; wor
         </section>
 
         {/* Story */}
-        <section aria-labelledby="memory-title" className="flex flex-col gap-6 rounded-3xl bg-ld-surface-container-lowest p-7 shadow-sm">
+        <section aria-labelledby="memory-title" className="flex flex-col gap-6 rounded-3xl border border-border bg-card p-7">
           <div className="space-y-3">
             <span className={cn("inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-ld-caption font-medium", style.tint)}>
               <style.icon className="size-3.5" aria-hidden="true" />

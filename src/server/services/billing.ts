@@ -32,12 +32,14 @@ const fromDbCycle = (c: DbCycle): BillingCycle => (c === "MONTH" ? "month" : "ye
 
 /** The plan a couple space is on right now. Anything expired or missing counts as Free. */
 export async function getActivePlan(workspaceId: number): Promise<CurrentPlan> {
-  const sub = await prisma.subscription.findUnique({ where: { workspaceId } });
-  if (!sub || sub.currentPeriodEnd.getTime() <= Date.now()) return FREE;
+  // The plan is read from the workspace row. It counts only while planEndsAt is still in the future.
+  const space = await prisma.workspace.findUnique({ where: { id: workspaceId }, select: { plan: true, planCycle: true, planEndsAt: true } });
+  if (!space || !space.planEndsAt || space.planEndsAt.getTime() <= Date.now()) return FREE;
   return {
-    plan: sub.plan as PlanId,
-    cycle: fromDbCycle(sub.cycle),
-    currentPeriodEnd: sub.currentPeriodEnd.toISOString(),
+    plan: space.plan as PlanId,
+    // A trial has no billing cycle.
+    cycle: space.planCycle === "TRIAL" ? null : fromDbCycle((space.planCycle ?? "MONTH") as DbCycle),
+    currentPeriodEnd: space.planEndsAt.toISOString(),
   };
 }
 
@@ -125,6 +127,8 @@ async function activatePayment(paymentRowId: string, razorpayPaymentId: string):
       create: { workspaceId: payment.workspaceId, plan, cycle, currentPeriodStart: start, currentPeriodEnd: end },
       update: { plan, cycle, currentPeriodStart: start, currentPeriodEnd: end },
     });
+    // The workspace row is what every plan check reads.
+    await tx.workspace.update({ where: { id: payment.workspaceId }, data: { plan, planCycle: cycle, planEndsAt: end } });
   });
 
   await recordAuditEvent("billing.payment_completed", payment.userId, { plan: payment.plan, cycle: payment.cycle });

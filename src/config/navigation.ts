@@ -48,8 +48,8 @@ export const APP_NAV_SPACE: NavItem[] = [
   { label: "Confession Room", href: "/app/confession-room", icon: Lock },
   { label: "Games", href: "/app/games", icon: Gamepad2 },
   { label: "Astro AI", href: "/app/astro-ai", icon: Stars },
+  { label: "Party Room", href: "/app/party-room", icon: Tv },
   { label: "Family", href: "/app/family", icon: Users, soon: true },
-  { label: "Party Room", href: "/app/party-room", icon: Tv, soon: true },
 ];
 
 export const APP_NAV_ACCOUNT: NavItem[] = [

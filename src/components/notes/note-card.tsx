@@ -23,7 +23,7 @@ export function NoteCard({ note, now, onOpen, onTogglePin, onDelete }: NoteCardP
   return (
     <article
       className={cn(
-        "group relative mb-4 break-inside-avoid overflow-hidden rounded-3xl p-5 shadow-sm ring-1 ring-ld-on-surface/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-20px_rgba(64,56,50,0.35)]",
+        "group relative mb-4 break-inside-avoid overflow-hidden rounded-3xl p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-tale-950/15",
         style.card,
         pending && "opacity-70"
       )}

@@ -113,11 +113,11 @@ export function CheckoutModal({ plan, cycle, userName, userEmail, currency, onCl
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ld-on-surface/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && !busy && onClose()}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-tale-950/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && !busy && onClose()}>
       <div role="dialog" aria-modal="true" aria-labelledby="checkout-title" className="flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-ld-surface-container-lowest shadow-xl sm:rounded-3xl">
         <div className="flex items-start justify-between gap-4 border-b border-ld-outline-variant/40 p-6">
           <div className="space-y-1">
-            <p className="text-ld-label-sm font-semibold uppercase tracking-wider text-ld-primary">Review your purchase</p>
+            <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">Review your purchase</p>
             <h2 id="checkout-title" className="font-display text-ld-title-lg text-ld-on-surface">
               {plan.name} · {CYCLE_WORDS[cycle].label}
             </h2>
@@ -131,7 +131,7 @@ export function CheckoutModal({ plan, cycle, userName, userEmail, currency, onCl
           <div className="flex items-baseline justify-between rounded-2xl bg-ld-surface-container p-5">
             <div>
               <p className="text-ld-body-sm text-ld-on-surface-variant">You pay</p>
-              <p className="font-display text-[34px] font-bold text-ld-on-surface">{price}</p>
+              <p className="font-display text-[34px] text-ld-on-surface font-light tracking-[-0.02em]">{price}</p>
             </div>
             <p className="text-right text-ld-body-sm text-ld-on-surface-variant">
               for {CYCLE_WORDS[cycle].period}
@@ -174,14 +174,14 @@ export function CheckoutModal({ plan, cycle, userName, userEmail, currency, onCl
             Secure payment by Razorpay
           </p>
           <div className="flex gap-3">
-            <button type="button" onClick={onClose} disabled={busy} className="h-11 flex-1 rounded-xl px-5 text-ld-label-md text-ld-on-surface-variant hover:bg-ld-surface-container disabled:opacity-50 sm:flex-none">
+            <button type="button" onClick={onClose} disabled={busy} className="h-11 flex-1 rounded-full px-5 text-ld-label-md text-ld-on-surface-variant hover:bg-ld-surface-container disabled:opacity-50 sm:flex-none">
               Cancel
             </button>
             <button
               type="button"
               onClick={confirm}
               disabled={busy}
-              className={cn("inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-ld-primary px-5 text-ld-label-md text-ld-on-primary shadow-[0_4px_14px_rgba(201,126,139,0.3)] hover:opacity-90 disabled:opacity-60 sm:flex-none")}
+              className={cn("inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-ld-primary px-5 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 hover:opacity-90 disabled:opacity-60 sm:flex-none")}
             >
               {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
               {busy ? "Opening payment…" : `Confirm and pay ${price}`}

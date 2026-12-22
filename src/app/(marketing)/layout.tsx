@@ -5,15 +5,16 @@ import { PublicThemeScope } from "@/components/marketing/public-theme";
 
 export default function MarketingLayout({ children }: { children: ReactNode }) {
   return (
-    <PublicThemeScope className="flex min-h-dvh flex-col bg-background">
+    <PublicThemeScope className="site flex min-h-dvh flex-col bg-background text-foreground">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:shadow-card"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-card focus:px-5 focus:py-3 focus:text-sm focus:shadow-lg"
       >
         Skip to content
       </a>
       <MarketingNavbar />
-      <main id="main-content" className="flex-1 pt-20">
+      {/* The header overlaps the first section, so every page starts with its own top padding. */}
+      <main id="main-content" className="flex-1">
         {children}
       </main>
       <MarketingFooter />

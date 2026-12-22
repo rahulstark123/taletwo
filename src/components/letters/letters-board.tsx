@@ -23,6 +23,7 @@ const shortFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "shor
 
 /** "Opens in 12 days", "Opens tomorrow", "Opens today" */
 function countdown(opensAt: string, now: number) {
+  if (now === 0) return "Sealed"; // the clock starts after the page loads
   const diff = new Date(opensAt).getTime() - now;
   if (diff <= 0) return "Ready to open";
   const days = Math.ceil(diff / 86_400_000);
@@ -129,7 +130,7 @@ export function LettersBoard({ initial }: { initial: LettersPayload }) {
         <button
           type="button"
           onClick={() => openWriter(null)}
-          className="hidden h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant lg:inline-flex"
+          className="hidden h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant lg:inline-flex"
         >
           <Plus className="size-5" aria-hidden="true" />
           Write a letter
@@ -145,7 +146,7 @@ export function LettersBoard({ initial }: { initial: LettersPayload }) {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
         {/* Mailbox */}
-        <section aria-label="Letters" className="flex flex-col gap-4 rounded-3xl bg-ld-surface-container-lowest p-4 shadow-sm">
+        <section aria-label="Letters" className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-4">
           <div role="tablist" aria-label="Letter folders" className="grid grid-cols-4 gap-1 rounded-2xl bg-ld-surface-container p-1">
             {TABS.map((t) => {
               const active = tab === t.key;
@@ -164,7 +165,7 @@ export function LettersBoard({ initial }: { initial: LettersPayload }) {
                   }}
                   className={cn(
                     "relative flex flex-col items-center gap-0.5 rounded-xl py-2 text-[11px] font-medium transition-colors",
-                    active ? "bg-ld-surface-container-lowest text-ld-on-surface shadow-sm" : "text-ld-on-surface-variant hover:text-ld-on-surface"
+                    active ? "bg-brand text-brand-foreground" : "text-ld-on-surface-variant hover:text-ld-on-surface"
                   )}
                 >
                   <t.icon className="size-4" aria-hidden="true" />
@@ -262,7 +263,7 @@ export function LettersBoard({ initial }: { initial: LettersPayload }) {
         type="button"
         onClick={() => openWriter(null)}
         aria-label="Write a letter"
-        className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-[0_12px_30px_-8px_rgba(201,126,139,0.7)] transition-transform active:scale-95 lg:hidden"
+        className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-xl shadow-tale-950/25 transition-transform active:scale-95 lg:hidden"
       >
         <Plus className="size-6" aria-hidden="true" />
       </button>

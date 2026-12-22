@@ -222,7 +222,7 @@ export function NotesBoard({ initial }: { initial: NotesPayload }) {
         <button
           type="button"
           onClick={() => openEditor(null)}
-          className="hidden h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant lg:inline-flex"
+          className="hidden h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant lg:inline-flex"
         >
           <Plus className="size-5" aria-hidden="true" />
           New note
@@ -267,7 +267,7 @@ export function NotesBoard({ initial }: { initial: NotesPayload }) {
                 onClick={() => setFilter(f.key)}
                 className={cn(
                   "inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-ld-label-md transition-colors",
-                  active ? "bg-ld-on-surface text-ld-surface" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high"
+                  active ? "bg-brand text-brand-foreground" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high"
                 )}
               >
                 {f.label}
@@ -318,7 +318,7 @@ export function NotesBoard({ initial }: { initial: NotesPayload }) {
         type="button"
         onClick={() => openEditor(null)}
         aria-label="New note"
-        className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-[0_12px_30px_-8px_rgba(201,126,139,0.7)] transition-transform active:scale-95 lg:hidden"
+        className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-xl shadow-tale-950/25 transition-transform active:scale-95 lg:hidden"
       >
         <Plus className="size-6" aria-hidden="true" />
       </button>
@@ -337,7 +337,7 @@ export function NotesBoard({ initial }: { initial: NotesPayload }) {
           <div
             key={t.id}
             role="status"
-            className="pointer-events-auto flex max-w-md items-center gap-4 rounded-full bg-ld-on-surface px-5 py-3 text-ld-body-sm text-ld-surface shadow-[0_16px_40px_-16px_rgba(33,26,21,0.6)] animate-in fade-in slide-in-from-bottom-2 duration-300"
+            className="pointer-events-auto flex max-w-md items-center gap-4 rounded-full bg-tale-950 px-5 py-3 text-ld-body-sm text-white shadow-2xl shadow-tale-950/15 animate-in fade-in slide-in-from-bottom-2 duration-300"
           >
             <Sparkles className="size-4 shrink-0 text-ld-primary-container" aria-hidden="true" />
             <span className="min-w-0 flex-1 truncate">{t.message}</span>
@@ -362,7 +362,7 @@ export function NotesBoard({ initial }: { initial: NotesPayload }) {
 
 function EmptyNotes({ onWrite }: { onWrite: () => void }) {
   return (
-    <section aria-labelledby="notes-empty" className="relative overflow-hidden rounded-3xl bg-ld-surface-container-lowest px-6 py-16 text-center shadow-sm">
+    <section aria-labelledby="notes-empty" className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center">
       <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 size-64 rounded-full bg-ld-secondary-container/40 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-10 size-64 rounded-full bg-ld-tertiary-fixed/50 blur-3xl" />
       <div className="relative flex flex-col items-center gap-5">
@@ -380,7 +380,7 @@ function EmptyNotes({ onWrite }: { onWrite: () => void }) {
         <button
           type="button"
           onClick={onWrite}
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant"
         >
           <Plus className="size-5" aria-hidden="true" />
           Write a note

@@ -27,6 +27,7 @@ const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short"
 function targetLabel(target: string | null, now: number) {
   if (!target) return null;
   const date = new Date(`${target}T00:00:00Z`);
+  if (now === 0) return dayFmt.format(date); // the clock starts after the page loads
   const days = Math.ceil((date.getTime() - now) / 86_400_000);
   const when = days < 0 ? "passed" : days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`;
   return `${dayFmt.format(date)} · ${when}`;
@@ -210,7 +211,7 @@ export function BucketBoard({ initial }: { initial: BucketPayload }) {
             <Dices className="size-5 text-ld-primary" aria-hidden="true" />
             Pick one for us
           </button>
-          <button type="button" onClick={() => openEditor(null)} className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant">
+          <button type="button" onClick={() => openEditor(null)} className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant">
             <Plus className="size-5" aria-hidden="true" />
             Add a dream
           </button>
@@ -219,10 +220,10 @@ export function BucketBoard({ initial }: { initial: BucketPayload }) {
 
       {/* Progress */}
       <section aria-labelledby="progress-title" className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-        <div className="flex items-center gap-6 rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm">
+        <div className="flex items-center gap-6 rounded-3xl border border-border bg-card p-6">
           <Ring percent={percent} />
           <div className="space-y-1">
-            <h2 id="progress-title" className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">Your progress</h2>
+            <h2 id="progress-title" className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">Your progress</h2>
             <p className="font-display text-ld-headline-md text-ld-on-surface">{done} of {total} dreams done</p>
             <p className="text-ld-caption text-ld-on-surface-variant">
               {total === 0 ? "Start with one small dream." : done === total ? "Everything ticked. Dream bigger." : `${total - done} still waiting for you two.`}
@@ -241,7 +242,7 @@ export function BucketBoard({ initial }: { initial: BucketPayload }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(active ? "ALL" : c.key)}
-                className={cn("flex flex-col gap-2 rounded-2xl bg-gradient-to-br p-4 text-left shadow-sm ring-1 ring-ld-on-surface/5 transition-all hover:-translate-y-0.5", s.cover, active && "ring-2 ring-ld-primary")}
+                className={cn("flex flex-col gap-2 rounded-2xl bg-gradient-to-br p-4 text-left transition-all hover:-translate-y-0.5", s.cover, active && "ring-2 ring-ld-primary")}
               >
                 <span className="flex items-center justify-between gap-2">
                   <s.icon className="size-4 text-ld-primary" aria-hidden="true" />
@@ -259,9 +260,9 @@ export function BucketBoard({ initial }: { initial: BucketPayload }) {
 
       {/* Tonight's pick */}
       {pickedItem && (
-        <section aria-label="Picked for you" className="relative flex flex-col gap-3 overflow-hidden rounded-3xl bg-ld-on-surface p-6 text-ld-surface sm:flex-row sm:items-center sm:justify-between animate-in fade-in duration-500">
+        <section aria-label="Picked for you" className="relative flex flex-col gap-3 overflow-hidden rounded-3xl bg-tale-950 p-6 text-white sm:flex-row sm:items-center sm:justify-between animate-in fade-in duration-500">
           <div>
-            <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary-container">Picked for you two</p>
+            <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary-container">Picked for you two</p>
             <p className="mt-1 font-display text-ld-headline-md">{pickedItem.title}</p>
           </div>
           <div className="flex gap-2">
@@ -290,7 +291,7 @@ export function BucketBoard({ initial }: { initial: BucketPayload }) {
               role="tab"
               aria-selected={tab === key}
               onClick={() => setTab(key)}
-              className={cn("inline-flex h-10 items-center gap-2 rounded-full px-4 text-ld-label-md transition-colors", tab === key ? "bg-ld-surface-container-lowest text-ld-on-surface shadow-sm" : "text-ld-on-surface-variant hover:text-ld-on-surface")}
+              className={cn("inline-flex h-10 items-center gap-2 rounded-full px-4 text-ld-label-md transition-colors", tab === key ? "bg-brand text-brand-foreground" : "text-ld-on-surface-variant hover:text-ld-on-surface")}
             >
               {label}
               <span className="rounded-full bg-ld-on-surface/5 px-1.5 text-[11px] tabular-nums">{count}</span>
@@ -328,14 +329,14 @@ export function BucketBoard({ initial }: { initial: BucketPayload }) {
             const isDone = !!item.completedAt;
             const label = targetLabel(item.targetDate, now);
             return (
-              <li key={item.id} aria-busy={pending} className={cn("flex flex-col overflow-hidden rounded-3xl bg-ld-surface-container-lowest shadow-sm ring-1 ring-ld-on-surface/5 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-24px_rgba(64,56,50,0.4)]", pending && "opacity-70")}>
+              <li key={item.id} aria-busy={pending} className={cn("flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-tale-950/15", pending && "opacity-70")}>
                 <div className={cn("flex h-20 items-center justify-between bg-gradient-to-br px-5", s.cover)}>
                   <span className="inline-flex items-center gap-2 rounded-full bg-ld-surface/80 px-3 py-1 text-ld-caption font-medium text-ld-on-surface">
                     <s.icon className="size-3.5 text-ld-primary" aria-hidden="true" />
                     {s.label}
                   </span>
                   {isDone ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-ld-on-surface px-2.5 py-1 text-[11px] font-semibold text-ld-surface">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold text-brand-foreground">
                       <Heart className="size-3 fill-current" aria-hidden="true" />
                       Done
                     </span>
@@ -410,7 +411,7 @@ export function BucketBoard({ initial }: { initial: BucketPayload }) {
         />
       )}
 
-      <button type="button" onClick={() => openEditor(null)} aria-label="Add a dream" className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-[0_12px_30px_-8px_rgba(201,126,139,0.7)] transition-transform active:scale-95 lg:hidden">
+      <button type="button" onClick={() => openEditor(null)} aria-label="Add a dream" className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-xl shadow-tale-950/25 transition-transform active:scale-95 lg:hidden">
         <Plus className="size-6" aria-hidden="true" />
       </button>
 
@@ -426,7 +427,7 @@ export function BucketBoard({ initial }: { initial: BucketPayload }) {
 
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[95] flex flex-col items-center gap-2 px-4 lg:bottom-6">
         {toasts.map((t) => (
-          <div key={t.id} role="status" className="pointer-events-auto flex max-w-md items-center gap-4 rounded-full bg-ld-on-surface px-5 py-3 text-ld-body-sm text-ld-surface shadow-[0_16px_40px_-16px_rgba(33,26,21,0.6)] animate-in fade-in slide-in-from-bottom-2 duration-300">
+          <div key={t.id} role="status" className="pointer-events-auto flex max-w-md items-center gap-4 rounded-full bg-tale-950 px-5 py-3 text-ld-body-sm text-white shadow-2xl shadow-tale-950/15 animate-in fade-in slide-in-from-bottom-2 duration-300">
             <Sparkles className="size-4 shrink-0 text-ld-primary-container" aria-hidden="true" />
             <span className="min-w-0 flex-1 truncate">{t.message}</span>
             {t.action && (
@@ -465,7 +466,7 @@ function Ring({ percent }: { percent: number }) {
 
 function EmptyList({ onAdd }: { onAdd: () => void }) {
   return (
-    <section aria-labelledby="bucket-empty" className="relative overflow-hidden rounded-3xl bg-ld-surface-container-lowest px-6 py-16 text-center shadow-sm">
+    <section aria-labelledby="bucket-empty" className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center">
       <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 size-64 rounded-full bg-ld-secondary-container/40 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-10 size-64 rounded-full bg-ld-tertiary-fixed/50 blur-3xl" />
       <div className="relative flex flex-col items-center gap-5">
@@ -478,7 +479,7 @@ function EmptyList({ onAdd }: { onAdd: () => void }) {
             Start with one thing. A sunrise hike, a cooking night, a city you keep talking about.
           </p>
         </div>
-        <button type="button" onClick={onAdd} className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant">
+        <button type="button" onClick={onAdd} className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant">
           <Plus className="size-5" aria-hidden="true" />
           Add the first dream
         </button>

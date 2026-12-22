@@ -167,7 +167,7 @@ export function MemoriesBoard({ initial }: { initial: MemoriesPayload }) {
         <p className="max-w-xl text-ld-body-md text-ld-on-surface-variant">
           Photos with the stories behind them. Keep the small moments as well as the big ones.
         </p>
-        <button type="button" onClick={() => openForm(null)} className="hidden h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant lg:inline-flex">
+        <button type="button" onClick={() => openForm(null)} className="hidden h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant lg:inline-flex">
           <Plus className="size-5" aria-hidden="true" />
           Add a memory
         </button>
@@ -195,7 +195,7 @@ export function MemoriesBoard({ initial }: { initial: MemoriesPayload }) {
               <div className="flex items-center gap-2">
                 <div role="radiogroup" aria-label="View" className="inline-flex gap-1 rounded-full bg-ld-surface-container p-1">
                   {([["grid", LayoutGrid, "Grid"], ["timeline", Camera, "Timeline"]] as const).map(([v, Icon, label]) => (
-                    <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => setView(v)} className={cn("inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-ld-label-sm transition-colors", view === v ? "bg-ld-surface-container-lowest text-ld-on-surface shadow-sm" : "text-ld-on-surface-variant")}>
+                    <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => setView(v)} className={cn("inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-ld-label-sm transition-colors", view === v ? "bg-brand text-brand-foreground" : "text-ld-on-surface-variant")}>
                       <Icon className="size-3.5" aria-hidden="true" />
                       {label}
                     </button>
@@ -277,7 +277,7 @@ export function MemoriesBoard({ initial }: { initial: MemoriesPayload }) {
         </>
       )}
 
-      <button type="button" onClick={() => openForm(null)} aria-label="Add a memory" className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-[0_12px_30px_-8px_rgba(201,126,139,0.7)] transition-transform active:scale-95 lg:hidden">
+      <button type="button" onClick={() => openForm(null)} aria-label="Add a memory" className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-xl shadow-tale-950/25 transition-transform active:scale-95 lg:hidden">
         <Plus className="size-6" aria-hidden="true" />
       </button>
 
@@ -292,7 +292,7 @@ export function MemoriesBoard({ initial }: { initial: MemoriesPayload }) {
 
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[95] flex flex-col items-center gap-2 px-4 lg:bottom-6">
         {toasts.map((t) => (
-          <div key={t.id} role="status" className="pointer-events-auto flex max-w-md items-center gap-4 rounded-full bg-ld-on-surface px-5 py-3 text-ld-body-sm text-ld-surface shadow-[0_16px_40px_-16px_rgba(33,26,21,0.6)] animate-in fade-in slide-in-from-bottom-2 duration-300">
+          <div key={t.id} role="status" className="pointer-events-auto flex max-w-md items-center gap-4 rounded-full bg-tale-950 px-5 py-3 text-ld-body-sm text-white shadow-2xl shadow-tale-950/15 animate-in fade-in slide-in-from-bottom-2 duration-300">
             <Sparkles className="size-4 shrink-0 text-ld-primary-container" aria-hidden="true" />
             <span className="min-w-0 flex-1 truncate">{t.message}</span>
             {t.action && (
@@ -310,7 +310,7 @@ export function MemoriesBoard({ initial }: { initial: MemoriesPayload }) {
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" aria-pressed={active} onClick={onClick} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-ld-caption transition-colors", active ? "bg-ld-on-surface text-ld-surface" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}>
+    <button type="button" aria-pressed={active} onClick={onClick} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-ld-caption transition-colors", active ? "bg-brand text-brand-foreground" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}>
       {children}
     </button>
   );
@@ -321,7 +321,7 @@ function MemoryCard({ memory, onFavourite, onDelete, onTagClick }: { memory: Mem
   const style = MEMORY_CATEGORY_STYLES[memory.category];
   const pending = memory.id.startsWith("tmp-");
   return (
-    <article aria-busy={pending} className={cn("group mb-5 break-inside-avoid overflow-hidden rounded-3xl bg-ld-surface-container-lowest shadow-sm ring-1 ring-ld-on-surface/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-24px_rgba(64,56,50,0.4)]", pending && "opacity-70")}>
+    <article aria-busy={pending} className={cn("group mb-5 break-inside-avoid overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-tale-950/15", pending && "opacity-70")}>
       <Link href={`/app/memories/${memory.id}`} className="relative block bg-ld-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-ld-primary">
         {cover?.url ? (
           <div className="aspect-[4/3] w-full overflow-hidden">
@@ -329,7 +329,7 @@ function MemoryCard({ memory, onFavourite, onDelete, onTagClick }: { memory: Mem
             <img src={cover.url} alt={memory.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
           </div>
         ) : (
-          <div className="flex aspect-[4/3] w-full items-center justify-center bg-gradient-to-br from-ld-secondary-container to-ld-tertiary-fixed text-ld-on-surface-variant">
+          <div className="flex aspect-[4/3] w-full items-center justify-center bg-gradient-to-br from-tale-300 to-sage-200 text-ld-on-surface-variant">
             <Images className="size-8 opacity-60" aria-hidden="true" />
           </div>
         )}
@@ -406,9 +406,9 @@ function Timeline({ memories, onFavourite }: { memories: MemoryDTO[]; onFavourit
 function TimelineRow({ memory, onFavourite }: { memory: MemoryDTO; onFavourite: () => void }) {
   const cover = memory.media[0];
   return (
-    <article className="flex items-center gap-3 rounded-2xl bg-ld-surface-container-lowest p-2.5 pr-3 shadow-sm ring-1 ring-ld-on-surface/5">
+    <article className="flex items-center gap-3 rounded-2xl border border-border bg-card p-2.5 pr-3">
       <Link href={`/app/memories/${memory.id}`} className="flex min-w-0 flex-1 items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-ld-primary rounded-xl">
-        <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-ld-secondary-container to-ld-tertiary-fixed text-ld-on-surface-variant">
+        <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-tale-300 to-sage-200 text-ld-on-surface-variant">
           {cover?.url ? (
             // eslint-disable-next-line @next/next/no-img-element -- small signed thumbnail from private storage
             <img src={cover.url} alt="" loading="lazy" className="size-full object-cover" />
@@ -433,7 +433,7 @@ function TimelineRow({ memory, onFavourite }: { memory: MemoryDTO; onFavourite: 
 
 function EmptyMemories({ onAdd }: { onAdd: () => void }) {
   return (
-    <section aria-labelledby="memories-empty" className="relative overflow-hidden rounded-3xl bg-ld-surface-container-lowest px-6 py-16 text-center shadow-sm">
+    <section aria-labelledby="memories-empty" className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center">
       <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 size-64 rounded-full bg-ld-secondary-container/40 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-10 size-64 rounded-full bg-ld-tertiary-fixed/50 blur-3xl" />
       <div className="relative flex flex-col items-center gap-5">
@@ -446,7 +446,7 @@ function EmptyMemories({ onAdd }: { onAdd: () => void }) {
             Add a photo from your last trip, a rainy Sunday, or the first time you cooked together. Add a line about it. Years from now, that line will matter most.
           </p>
         </div>
-        <button type="button" onClick={onAdd} className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant">
+        <button type="button" onClick={onAdd} className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant">
           <Plus className="size-5" aria-hidden="true" />
           Add your first memory
         </button>

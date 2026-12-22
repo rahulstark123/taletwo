@@ -125,8 +125,8 @@ export function EventEditorModal({ open, event, defaultDate, onClose, onSave, on
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6">
-      <button type="button" aria-label="Close without saving" onClick={onClose} className="absolute inset-0 bg-ld-on-surface/30 backdrop-blur-[2px] animate-in fade-in duration-200" />
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-ld-surface shadow-[0_24px_64px_-24px_rgba(64,56,50,0.35)] animate-in slide-in-from-bottom-4 fade-in duration-300 sm:max-w-lg sm:rounded-3xl">
+      <button type="button" aria-label="Close without saving" onClick={onClose} className="absolute inset-0 bg-tale-950/40 backdrop-blur-[2px] animate-in fade-in duration-200" />
+      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-ld-surface shadow-2xl shadow-tale-950/15 animate-in slide-in-from-bottom-4 fade-in duration-300 sm:max-w-lg sm:rounded-3xl">
         <header className="flex items-center justify-between gap-3 border-b border-ld-on-surface/10 px-6 py-4">
           <h2 id={titleId} className="font-display text-ld-headline-md text-ld-on-surface">{event ? "Edit event" : "Add to the calendar"}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="inline-flex size-10 items-center justify-center rounded-full text-ld-on-surface-variant hover:bg-ld-on-surface/5">
@@ -142,7 +142,7 @@ export function EventEditorModal({ open, event, defaultDate, onClose, onSave, on
                 const look = KIND_LOOK[k];
                 const active = form.kind === k;
                 return (
-                  <button key={k} type="button" role="radio" aria-checked={active} onClick={() => setForm((f) => ({ ...f, kind: k }))} className={cn("inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-ld-label-sm transition-all", active ? "bg-ld-on-surface text-ld-surface" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}>
+                  <button key={k} type="button" role="radio" aria-checked={active} onClick={() => setForm((f) => ({ ...f, kind: k }))} className={cn("inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-ld-label-sm transition-all", active ? "bg-brand text-brand-foreground" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}>
                     <look.icon className="size-3.5" aria-hidden="true" />
                     {look.label}
                   </button>
@@ -185,7 +185,7 @@ export function EventEditorModal({ open, event, defaultDate, onClose, onSave, on
             <legend className="text-ld-label-md font-medium text-ld-on-surface">Remind us</legend>
             <div role="radiogroup" className="flex flex-wrap gap-2">
               {REMINDER_OPTIONS.map((r) => (
-                <button key={r} type="button" role="radio" aria-checked={form.reminder === r} onClick={() => setForm((f) => ({ ...f, reminder: r }))} className={cn("h-9 rounded-full px-3.5 text-ld-label-sm transition-all", form.reminder === r ? "bg-ld-on-surface text-ld-surface" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}>
+                <button key={r} type="button" role="radio" aria-checked={form.reminder === r} onClick={() => setForm((f) => ({ ...f, reminder: r }))} className={cn("h-9 rounded-full px-3.5 text-ld-label-sm transition-all", form.reminder === r ? "bg-brand text-brand-foreground" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}>
                   {REMINDER_LABEL[r]}
                 </button>
               ))}
@@ -216,7 +216,7 @@ export function EventEditorModal({ open, event, defaultDate, onClose, onSave, on
               Delete
             </button>
           ) : <span />}
-          <button type="button" onClick={submit} disabled={saving} className="inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50">
+          <button type="button" onClick={submit} disabled={saving} className="inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50">
             {saving ? "Saving…" : event ? "Save changes" : "Add event"}
           </button>
         </footer>

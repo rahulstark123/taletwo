@@ -94,7 +94,7 @@ export function SupportBoard({ initial }: { initial: SupportRequestDTO[] }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-      <section className="space-y-5 rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm sm:p-8">
+      <section className="space-y-5 rounded-3xl border border-border bg-card p-6 sm:p-8">
         <div role="tablist" aria-label="What would you like to send?" className="grid grid-cols-2 gap-1 rounded-full bg-ld-surface-container p-1">
           {(["TICKET", "SUGGESTION"] as const).map((t) => {
             const active = tab === t;
@@ -106,7 +106,7 @@ export function SupportBoard({ initial }: { initial: SupportRequestDTO[] }) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => switchTab(t)}
-                className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-ld-label-sm transition-colors ${active ? "bg-ld-surface-container-lowest text-ld-on-surface shadow-sm" : "text-ld-on-surface-variant hover:text-ld-on-surface"}`}
+                className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-ld-label-sm transition-colors ${active ? "bg-brand text-brand-foreground" : "text-ld-on-surface-variant hover:text-ld-on-surface"}`}
               >
                 <Icon className="size-4" aria-hidden="true" />
                 {t === "TICKET" ? "Raise a ticket" : "Suggest an improvement"}
@@ -191,7 +191,7 @@ export function SupportBoard({ initial }: { initial: SupportRequestDTO[] }) {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-ld-primary px-5 text-ld-label-sm text-ld-on-primary transition-opacity hover:opacity-90 disabled:opacity-60"
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-ld-primary px-5 text-ld-label-sm text-ld-on-primary transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               <Send className="size-4" aria-hidden="true" />
               {submitting ? "Sending..." : copy.submit}
@@ -212,14 +212,14 @@ export function SupportBoard({ initial }: { initial: SupportRequestDTO[] }) {
         </div>
 
         {requests.length === 0 ? (
-          <div className="rounded-3xl bg-ld-surface-container-lowest p-8 text-center shadow-sm">
+          <div className="rounded-3xl border border-border bg-card p-8 text-center">
             <p className="text-ld-body-sm text-ld-on-surface-variant">Nothing sent yet. Tickets and suggestions you send will appear here.</p>
           </div>
         ) : (
           <>
           <ul className="space-y-3">
             {paged.pageItems.map((r) => (
-              <li key={r.id} className="rounded-2xl bg-ld-surface-container-lowest p-5 shadow-sm">
+              <li key={r.id} className="rounded-2xl border border-border bg-card p-5">
                 <div className="flex flex-wrap items-center gap-2 text-ld-caption text-ld-on-surface-variant">
                   <span className="rounded-full bg-ld-surface-container px-2.5 py-0.5 font-medium">{r.type === "TICKET" ? "Ticket" : "Suggestion"}</span>
                   <span>{SUPPORT_CATEGORY_LABEL[r.category]}</span>

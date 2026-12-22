@@ -1,100 +1,126 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowDown, CalendarDays, Heart, Lock, NotebookPen } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { HeroSpotlight } from "@/components/site/hero-spotlight";
+import { SampleScreen } from "@/components/site/sample-screen";
+import { pill } from "@/components/site/styles";
+import { TypewriterWord } from "@/components/site/typewriter-word";
+import { ROOMS } from "@/config/rooms";
+import { cn } from "@/lib/utils";
 
-/**
- * Landing hero. Kept deliberately light: one headline, one promise, two actions
- * and a single calm preview, so the first screen is not crowded.
- */
+/** The headline ends with a phrase that cycles through these. Each one brings its own screen to the front. */
+const PHRASES = [
+  { text: "made for two.", screen: "special-days" },
+  { text: "for love letters.", screen: "letters" },
+  { text: "for missing you.", screen: "party-room" },
+  { text: "for big dreams.", screen: "bucket-list" },
+];
+const WORDS = PHRASES.map((phrase) => phrase.text);
+
 export function LandingHero() {
+  const [index, setIndex] = useState(0);
+
   return (
-    <section className="relative mx-auto w-full overflow-hidden max-w-[1240px] px-5 pb-20 pt-10 md:px-6 lg:px-8 lg:pt-20">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-        <div className="z-10 flex flex-col items-start gap-5 lg:col-span-6">
-          <span className="rounded-full bg-ld-secondary-container/40 px-3.5 py-1 text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">
-            Your own private space
-          </span>
+    <section id="top" className="relative isolate overflow-hidden">
+      <div aria-hidden="true" className="hero-aurora pointer-events-none absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
+      <HeroSpotlight />
 
-          <h1 className="font-display text-ld-hero-mobile tracking-tight text-ld-on-surface leading-[1.08] lg:text-ld-hero">
-            Your little world,{" "}
-            <span className="font-normal italic text-ld-primary">made for two</span> &amp; your loved ones.
+      <div className="mx-auto grid max-w-7xl gap-16 px-4 pb-14 pt-36 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-10 lg:pt-32">
+        <div>
+          <h1 className="font-display text-[2.75rem] font-normal leading-[1.05] tracking-[-0.025em] text-foreground sm:text-7xl lg:text-[3.75rem] xl:text-[5rem]">
+            {/* Screen readers get one steady headline instead of letters being typed. */}
+            <span className="sr-only">Your little world, made for two.</span>
+            <span aria-hidden="true" className="block">Your little world,</span>
+            <span aria-hidden="true" className="block min-h-[1.05em] text-brand">
+              <TypewriterWord words={WORDS} onWordChange={setIndex} />
+            </span>
           </h1>
-
-          <p className="max-w-xl text-ld-body-lg text-ld-on-surface-variant">
-            Keep your favourite memories, shared dreams and little love notes in one private place. Built for you and
-            your partner, and open to the family you choose to include.
+          <p className="mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">
+            TaleTwo is a private space for couples. Keep your memories, write love letters, plan what comes next and
+            spend time together, even from far away.
           </p>
-
-          <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center">
-            <Button
-              size="lg"
-              render={<Link href="/signup" />}
-              className="h-auto w-full rounded-full bg-ld-primary px-8 py-3.5 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] hover:bg-ld-on-primary-fixed-variant sm:w-auto"
-            >
-              Create Your Space
-              <Heart className="size-[18px]" aria-hidden="true" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              render={<Link href="#features" />}
-              className="h-auto w-full rounded-full border-transparent bg-ld-surface-container-low px-7 py-3.5 text-ld-label-md text-ld-on-surface hover:bg-ld-surface-container-highest sm:w-auto"
-            >
-              Explore Features
-              <ArrowDown className="size-[18px]" aria-hidden="true" />
-            </Button>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Link href="/signup" className={pill()}>
+              Create your space
+              <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+            <Link href="/#inside" className={pill("outline")}>
+              Look inside
+            </Link>
           </div>
-
-          <p className="flex items-center gap-2.5 pt-2 text-ld-caption tracking-wide text-ld-on-surface-variant/80">
-            <Lock className="size-[16px] text-ld-tertiary" aria-hidden="true" />
-            Private by design. Shared only with the people you invite.
-          </p>
+          <p className="mt-6 text-sm text-muted-foreground">Free to start. No card needed.</p>
         </div>
 
-        <div className="relative lg:col-span-6">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-12 -z-10 size-72 rounded-full bg-ld-secondary-container/30 blur-3xl" />
-
-          <div            className="flex w-full flex-col gap-4 rounded-3xl bg-ld-surface-container-lowest p-5 shadow-[0_20px_50px_-10px_rgba(64,56,50,0.12)] md:p-7"
-            aria-hidden="true"
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center -space-x-2.5">
-                <span className="flex size-11 items-center justify-center rounded-full bg-ld-secondary-container text-ld-label-md font-semibold text-ld-on-secondary-container ring-2 ring-ld-surface-container-lowest">
-                  R
-                </span>
-                <span className="flex size-11 items-center justify-center rounded-full bg-ld-tertiary-fixed text-ld-label-md font-semibold text-ld-on-tertiary-fixed-variant ring-2 ring-ld-surface-container-lowest">
-                  S
-                </span>
-              </div>
-              <span className="font-display text-ld-headline-md text-ld-on-surface">Day 630</span>
-            </div>
-
-            <div className="flex flex-col gap-3 rounded-2xl bg-ld-surface-container-low p-4">
-              <div className="flex items-center justify-between text-ld-label-sm font-semibold text-ld-on-surface">
-                <span className="flex items-center gap-2">
-                  <CalendarDays className="size-4 text-ld-primary" />
-                  Our 2nd anniversary
-                </span>
-                <span className="text-ld-caption font-normal text-ld-on-surface-variant">42 days</span>
-              </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-ld-surface-container">
-                <div className="h-full w-[78%] rounded-full bg-ld-primary-container" />
-              </div>
-            </div>
-
-            <div className="relative rounded-2xl bg-ld-surface-container-high p-5">
-              <div className="mb-2 flex items-center gap-1.5 text-ld-primary">
-                <NotebookPen className="size-[15px]" />
-                <span className="text-[11px] font-semibold uppercase tracking-wider">Morning note</span>
-              </div>
-              <p className="text-[15px] italic leading-snug text-ld-on-surface">
-                “Left freshly ground cinnamon latte beans in the cabinet for you. Have the best day!”
-              </p>
-              <p className="mt-3 text-[11px] text-ld-on-surface-variant">8:12 AM · Raj</p>
-            </div>
-          </div>
-        </div>
+        <HeroDeck active={PHRASES[index].screen} />
       </div>
+
+      <RoomsMarquee />
     </section>
+  );
+}
+
+const CARDS = [
+  { id: "special-days", frame: "bg-tale-300" },
+  { id: "letters", frame: "bg-tale-700" },
+  { id: "party-room", frame: "bg-sage-200" },
+  { id: "bucket-list", frame: "bg-tale-900" },
+];
+
+/** Where a card sits by its place in the deck: 0 is the front, the last one waits on the left. */
+const PLACES = [
+  "z-40 -rotate-2",
+  "z-30 translate-x-[16%] -translate-y-[3%] rotate-[5deg] scale-[0.96]",
+  "z-20 translate-x-[30%] -translate-y-[3%] rotate-[12deg] scale-[0.9]",
+  "z-10 -translate-x-[18%] translate-y-[1%] -rotate-[10deg] scale-[0.93]",
+];
+
+/** A hand of sample screens. The one that matches the headline comes to the front. */
+function HeroDeck({ active }: { active: string }) {
+  const front = Math.max(0, CARDS.findIndex((card) => card.id === active));
+
+  return (
+    <div className="flex flex-col items-center">
+      <div aria-hidden="true" className="relative h-[27rem] w-[16.5rem] sm:h-[30rem] sm:w-[19rem] xl:h-[32rem] xl:w-[21rem]">
+        {CARDS.map((card, index) => (
+          <div
+            key={card.id}
+            className={cn(
+              "absolute inset-0 rounded-[2rem] p-2.5 shadow-2xl shadow-tale-950/25 transition-[translate,rotate,scale] duration-700 ease-[cubic-bezier(0.3,1.2,0.4,1)] motion-reduce:transition-none",
+              card.frame,
+              PLACES[(index - front + CARDS.length) % CARDS.length],
+            )}
+          >
+            <SampleScreen id={card.id} className="h-full rounded-[1.4rem]" />
+          </div>
+        ))}
+      </div>
+      <p className="mt-9 text-sm text-muted-foreground">Sample screens</p>
+    </div>
+  );
+}
+
+/** Slow strip of everything inside TaleTwo. It repeats what the page says below, so it is hidden from screen readers. */
+function RoomsMarquee() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative border-y border-border bg-background/70 py-5 backdrop-blur [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+    >
+      <div className="animate-marquee flex w-max">
+        {[0, 1].map((half) => (
+          <ul key={half} className="flex shrink-0 items-center gap-12 pr-12">
+            {ROOMS.map((room) => (
+              <li key={room.id} className="flex items-center gap-3 whitespace-nowrap text-sm font-medium text-muted-foreground">
+                <room.icon className="size-5 text-brand" />
+                {room.name}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
   );
 }

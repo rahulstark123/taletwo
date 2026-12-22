@@ -193,10 +193,10 @@ export function CalendarBoard({ initial, today }: { initial: CalendarPayload; to
         <div className="flex flex-wrap items-center gap-2">
           <div role="radiogroup" aria-label="Calendar view" className="hidden gap-1 rounded-full bg-ld-surface-container p-1 md:inline-flex">
             {(["month", "week", "agenda"] as View[]).map((v) => (
-              <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => setView(v)} className={cn("h-8 rounded-full px-3.5 text-ld-label-sm capitalize transition-colors", view === v ? "bg-ld-surface-container-lowest text-ld-on-surface shadow-sm" : "text-ld-on-surface-variant")}>{v}</button>
+              <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => setView(v)} className={cn("h-8 rounded-full px-3.5 text-ld-label-sm capitalize transition-colors", view === v ? "bg-brand text-brand-foreground" : "text-ld-on-surface-variant")}>{v}</button>
             ))}
           </div>
-          <button type="button" onClick={() => openEditor(null, selected)} className="inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-5 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant">
+          <button type="button" onClick={() => openEditor(null, selected)} className="inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-5 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant">
             <Plus className="size-4" aria-hidden="true" />
             Add event
           </button>
@@ -208,10 +208,10 @@ export function CalendarBoard({ initial, today }: { initial: CalendarPayload; to
         {(["EVENT", "PLAN", "SPECIAL_DAY", "BUCKET"] as const).map((s) => {
           const on = activeKinds.length === 0 || activeKinds.includes(s);
           return (
-            <button key={s} type="button" aria-pressed={activeKinds.includes(s)} onClick={() => setActiveKinds((list) => (list.includes(s) ? list.filter((x) => x !== s) : [...list, s]))} className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-ld-caption transition-opacity", on ? "bg-ld-surface-container-lowest shadow-sm text-ld-on-surface" : "bg-ld-surface-container text-ld-outline opacity-60")}>
+            <button key={s} type="button" aria-pressed={activeKinds.includes(s)} onClick={() => setActiveKinds((list) => (list.includes(s) ? list.filter((x) => x !== s) : [...list, s]))} className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-ld-caption transition-opacity", on ? "border border-border bg-card text-ld-on-surface" : "border border-transparent bg-ld-surface-container text-ld-on-surface-variant opacity-60")}>
               <span className={cn("size-2.5 rounded-full", s === "EVENT" ? "bg-ld-secondary-container" : s === "PLAN" ? "bg-[#dfe9f3]" : s === "SPECIAL_DAY" ? "bg-ld-tertiary-fixed" : "bg-[#fbe3c9]")} aria-hidden="true" />
               {SOURCE_LABEL[s]}
-              <span className="tabular-nums text-ld-outline">{counts[s] ?? 0}</span>
+              <span className="tabular-nums text-ld-on-surface-variant">{counts[s] ?? 0}</span>
             </button>
           );
         })}
@@ -222,9 +222,9 @@ export function CalendarBoard({ initial, today }: { initial: CalendarPayload; to
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-6">
           {/* Month grid (desktop) */}
-          <div className={cn("overflow-hidden rounded-3xl bg-ld-surface-container-lowest shadow-sm", view === "month" ? "hidden md:block" : "hidden")}>
+          <div className={cn("overflow-hidden rounded-3xl border border-border bg-card", view === "month" ? "hidden md:block" : "hidden")}>
             <div className="grid grid-cols-7 border-b border-ld-on-surface/5 bg-ld-surface-container/50">
-              {WEEKDAYS.map((w) => <div key={w} className="px-3 py-2 text-center text-ld-label-sm font-semibold uppercase tracking-wider text-ld-on-surface-variant">{w}</div>)}
+              {WEEKDAYS.map((w) => <div key={w} className="px-3 py-2 text-center text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-on-surface-variant">{w}</div>)}
             </div>
             <div className="grid grid-cols-7">
               {Array.from({ length: 42 }, (_, i) => {
@@ -241,7 +241,7 @@ export function CalendarBoard({ initial, today }: { initial: CalendarPayload; to
             {Array.from({ length: 7 }, (_, i) => {
               const key = iso(parse(window.from) + i * DAY);
               return (
-                <div key={key} className={cn("flex min-h-[18rem] flex-col gap-2 rounded-2xl bg-ld-surface-container-lowest p-2 shadow-sm", key === today && "ring-2 ring-ld-primary/40", key === selected && "bg-ld-secondary-container/20")}>
+                <div key={key} className={cn("flex min-h-[18rem] flex-col gap-2 rounded-2xl border border-border bg-card p-2", key === today && "ring-2 ring-ld-primary/40", key === selected && "bg-ld-secondary-container/20")}>
                   <button type="button" onClick={() => setSelected(key)} className="text-left">
                     <p className="text-[11px] uppercase text-ld-on-surface-variant">{WEEKDAYS[i]}</p>
                     <p className="font-display text-ld-title-lg text-ld-on-surface">{new Date(parse(key)).getUTCDate()}</p>
@@ -264,7 +264,7 @@ export function CalendarBoard({ initial, today }: { initial: CalendarPayload; to
             ) : (
               agendaPaged.pageItems.map((key) => (
                 <div key={key} className="space-y-2">
-                  <h3 className={cn("text-ld-label-sm font-semibold uppercase tracking-wider", key === today ? "text-ld-primary" : "text-ld-on-surface-variant")}>{key === today ? "Today · " : ""}{dayTitle.format(new Date(parse(key)))}</h3>
+                  <h3 className={cn("text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em]", key === today ? "text-ld-primary" : "text-ld-on-surface-variant")}>{key === today ? "Today · " : ""}{dayTitle.format(new Date(parse(key)))}</h3>
                   <ul className="space-y-2">
                     {(byDate.get(key) ?? []).map((item) => <li key={item.id + item.date}><ItemRow item={item} tz={tz} onClick={() => onItemClick(item)} /></li>)}
                   </ul>
@@ -288,7 +288,7 @@ export function CalendarBoard({ initial, today }: { initial: CalendarPayload; to
         {/* Day panel (desktop) */}
         <aside aria-labelledby="day-panel" className="hidden flex-col gap-4 rounded-3xl bg-ld-surface-container p-5 xl:flex">
           <div>
-            <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">{selected === today ? "Today" : "Selected day"}</p>
+            <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">{selected === today ? "Today" : "Selected day"}</p>
             <h2 id="day-panel" className="font-display text-ld-headline-md text-ld-on-surface">{dayTitle.format(new Date(parse(selected)))}</h2>
           </div>
           {selectedItems.length === 0 ? (
@@ -298,7 +298,7 @@ export function CalendarBoard({ initial, today }: { initial: CalendarPayload; to
               {selectedItems.map((item) => <li key={item.id + item.date}><ItemRow item={item} tz={tz} onClick={() => onItemClick(item)} /></li>)}
             </ul>
           )}
-          <button type="button" onClick={() => openEditor(null, selected)} className="mt-auto inline-flex h-10 items-center justify-center gap-2 rounded-full bg-ld-on-surface text-ld-label-sm text-ld-surface hover:bg-ld-on-surface/85">
+          <button type="button" onClick={() => openEditor(null, selected)} className="mt-auto inline-flex h-10 items-center justify-center gap-2 rounded-full bg-brand text-ld-label-sm text-brand-foreground hover:bg-brand/90">
             <Plus className="size-4" aria-hidden="true" />
             Add to this day
           </button>
@@ -313,7 +313,7 @@ export function CalendarBoard({ initial, today }: { initial: CalendarPayload; to
         </aside>
       </div>
 
-      <button type="button" onClick={() => openEditor(null, selected)} aria-label="Add event" className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-[0_12px_30px_-8px_rgba(201,126,139,0.7)] transition-transform active:scale-95 lg:hidden">
+      <button type="button" onClick={() => openEditor(null, selected)} aria-label="Add event" className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-xl shadow-tale-950/25 transition-transform active:scale-95 lg:hidden">
         <Plus className="size-6" aria-hidden="true" />
       </button>
 
@@ -375,7 +375,7 @@ function ItemRow({ item, tz, onClick }: { item: CalendarItem; tz: string; onClic
     </>
   );
   if (editable) {
-    return <button type="button" onClick={onClick} className="flex w-full items-center gap-3 rounded-2xl bg-ld-surface-container-lowest p-3 text-left shadow-sm transition-colors hover:bg-ld-surface">{content}</button>;
+    return <button type="button" onClick={onClick} className="flex w-full items-center gap-3 rounded-2xl border border-border bg-card p-3 text-left transition-colors hover:bg-ld-surface">{content}</button>;
   }
-  return <Link href={item.href ?? "/app/calendar"} className="flex w-full items-center gap-3 rounded-2xl bg-ld-surface-container-lowest p-3 text-left shadow-sm transition-colors hover:bg-ld-surface">{content}</Link>;
+  return <Link href={item.href ?? "/app/calendar"} className="flex w-full items-center gap-3 rounded-2xl border border-border bg-card p-3 text-left transition-colors hover:bg-ld-surface">{content}</Link>;
 }

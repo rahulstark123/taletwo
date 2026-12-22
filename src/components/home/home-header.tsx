@@ -28,42 +28,44 @@ export function HomeHeader({ name, initial, partner, relationshipStart, timezone
   const greeting = partner ? `${greetingFor(hour)}, ${name} & ${partner.name}.` : `${greetingFor(hour)}, ${name}.`;
 
   return (
-    <section aria-labelledby="home-greeting" className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div className="space-y-3">
-        <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">{today}</p>
-        <h1 id="home-greeting" className="font-display text-ld-headline-xl-mobile text-ld-on-surface md:text-ld-headline-xl">
-          {greeting}
-        </h1>
-        <p className="text-ld-body-md text-ld-on-surface-variant">
-          {partner ? "Your story, one moment at a time." : "Invite your partner to start your shared space."}
-        </p>
-      </div>
-
-      <div className="flex items-center gap-4 rounded-3xl bg-ld-surface-container-lowest p-4 pr-6 shadow-sm">
-        <div className="flex -space-x-2.5">
-          <span className="flex size-11 items-center justify-center rounded-full bg-ld-secondary-container text-ld-label-md font-semibold text-ld-on-secondary-container ring-2 ring-ld-surface-container-lowest">
-            {initial}
-          </span>
-          {partner ? (
-            <span className="flex size-11 items-center justify-center rounded-full bg-ld-tertiary-fixed text-ld-label-md font-semibold text-ld-on-tertiary-fixed-variant ring-2 ring-ld-surface-container-lowest">
-              {partner.initial}
-            </span>
-          ) : null}
+    <section aria-labelledby="home-greeting" className="relative isolate overflow-hidden rounded-3xl border border-border px-6 py-8 sm:px-10 sm:py-12">
+      <div aria-hidden="true" className="hero-aurora pointer-events-none absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-2xl space-y-4">
+          <p className="font-mono text-[0.8125rem] uppercase tracking-[0.14em] text-brand">{today}</p>
+          <h1 id="home-greeting" className="font-display text-[2.75rem] font-light leading-[1.05] tracking-[-0.02em] text-foreground sm:text-6xl">
+            {greeting}
+          </h1>
+          <p className="text-lg leading-relaxed text-muted-foreground">
+            {partner ? "Your story, one moment at a time." : "Invite your partner to start your shared space."}
+          </p>
         </div>
-        <div>
+
+        <div className="shrink-0 space-y-3">
+          <div className="flex -space-x-2.5">
+            <span className="flex size-12 items-center justify-center rounded-full bg-tale-300 text-base font-semibold text-tale-950 ring-2 ring-background">
+              {initial}
+            </span>
+            {partner ? (
+              <span className="flex size-12 items-center justify-center rounded-full bg-sage-200 text-base font-semibold text-tale-950 ring-2 ring-background">
+                {partner.initial}
+              </span>
+            ) : null}
+          </div>
           {startInstant ? (
-            <>
-              <p className="flex items-center gap-1.5 font-display text-ld-headline-md leading-none text-ld-on-surface">
+            <div>
+              <p className="flex items-center gap-2.5 font-display text-5xl font-light leading-none tracking-[-0.02em] text-foreground">
                 Day {dayCount.toLocaleString("en-GB")}
-                <Heart className="size-4 fill-ld-primary text-ld-primary" aria-hidden="true" />
+                <Heart className="size-5 fill-brand text-brand" aria-hidden="true" />
               </p>
-              <p className="mt-1 flex items-center gap-1.5 text-ld-caption text-ld-tertiary">
-                <CalendarHeart className="size-3.5" aria-hidden="true" />
+              <p className="mt-2.5 flex items-center gap-1.5 text-sm text-muted-foreground">
+                <CalendarHeart className="size-4" aria-hidden="true" />
                 Together since {formatDate(startInstant, { day: "numeric", month: "short", year: "numeric" }, "UTC")}
               </p>
-            </>
+            </div>
           ) : (
-            <Link href="/app/profile" className="text-ld-label-sm text-ld-primary hover:underline">
+            <Link href="/app/profile" className="inline-block border-b-2 border-brand pb-0.5 text-sm font-medium text-foreground">
               Add the day you started together
             </Link>
           )}

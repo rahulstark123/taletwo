@@ -206,7 +206,7 @@ export function PlansBoard({ initial }: { initial: PlansPayload }) {
         <button
           type="button"
           onClick={() => openEditor(null)}
-          className="hidden h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant lg:inline-flex"
+          className="hidden h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant lg:inline-flex"
         >
           <Plus className="size-5" aria-hidden="true" />
           Plan something
@@ -235,7 +235,7 @@ export function PlansBoard({ initial }: { initial: PlansPayload }) {
                 role="tab"
                 aria-selected={tab === t}
                 onClick={() => setTab(t)}
-                className={cn("inline-flex h-10 items-center gap-2 rounded-full px-4 text-ld-label-md transition-colors", tab === t ? "bg-ld-surface-container-lowest text-ld-on-surface shadow-sm" : "text-ld-on-surface-variant hover:text-ld-on-surface")}
+                className={cn("inline-flex h-10 items-center gap-2 rounded-full px-4 text-ld-label-md transition-colors", tab === t ? "bg-brand text-brand-foreground" : "text-ld-on-surface-variant hover:text-ld-on-surface")}
               >
                 {TAB_LABEL[t]}
                 <span className="rounded-full bg-ld-on-surface/5 px-1.5 text-[11px] tabular-nums">{counts[t]}</span>
@@ -326,7 +326,7 @@ export function PlansBoard({ initial }: { initial: PlansPayload }) {
         type="button"
         onClick={() => openEditor(null)}
         aria-label="Plan something"
-        className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-[0_12px_30px_-8px_rgba(201,126,139,0.7)] transition-transform active:scale-95 lg:hidden"
+        className="fixed bottom-24 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-ld-primary text-ld-on-primary shadow-xl shadow-tale-950/25 transition-transform active:scale-95 lg:hidden"
       >
         <Plus className="size-6" aria-hidden="true" />
       </button>
@@ -335,7 +335,7 @@ export function PlansBoard({ initial }: { initial: PlansPayload }) {
 
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[95] flex flex-col items-center gap-2 px-4 lg:bottom-6">
         {toasts.map((t) => (
-          <div key={t.id} role="status" className="pointer-events-auto flex max-w-md items-center gap-4 rounded-full bg-ld-on-surface px-5 py-3 text-ld-body-sm text-ld-surface shadow-[0_16px_40px_-16px_rgba(33,26,21,0.6)] animate-in fade-in slide-in-from-bottom-2 duration-300">
+          <div key={t.id} role="status" className="pointer-events-auto flex max-w-md items-center gap-4 rounded-full bg-tale-950 px-5 py-3 text-ld-body-sm text-white shadow-2xl shadow-tale-950/15 animate-in fade-in slide-in-from-bottom-2 duration-300">
             <span className="min-w-0 flex-1 truncate">{t.message}</span>
             {t.action && (
               <button
@@ -361,9 +361,9 @@ export function PlansBoard({ initial }: { initial: PlansPayload }) {
 function NextUp({ plan, now, partnerName, onOpen }: { plan: PlanDTO | null; now: number; partnerName: string; onOpen: () => void }) {
   if (!plan) {
     return (
-      <section aria-labelledby="next-up" className="relative flex flex-col justify-center overflow-hidden rounded-3xl bg-ld-surface-container-lowest p-7 shadow-sm">
+      <section aria-labelledby="next-up" className="relative flex flex-col justify-center overflow-hidden rounded-3xl border border-border bg-card p-7">
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-ld-secondary-container/50 blur-3xl" />
-        <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">Next up</p>
+        <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">Next up</p>
         <h2 id="next-up" className="mt-2 font-display text-ld-headline-md text-ld-on-surface">Nothing on the calendar yet.</h2>
         <p className="mt-2 max-w-md text-ld-body-sm text-ld-on-surface-variant">
           Pick a date night, a weekend away or a family dinner. Even a small plan feels bigger once it has a day.
@@ -375,10 +375,10 @@ function NextUp({ plan, now, partnerName, onOpen }: { plan: PlanDTO | null; now:
   const soon = countdownLabel(plan.startsAt, now);
   const done = plan.checklist.filter((c) => c.done).length;
   return (
-    <section aria-labelledby="next-up" className={cn("relative flex flex-col gap-5 overflow-hidden rounded-3xl bg-gradient-to-br p-7 shadow-sm", kind.cover)}>
+    <section aria-labelledby="next-up" className={cn("relative flex flex-col gap-5 overflow-hidden rounded-3xl bg-gradient-to-br p-7", kind.cover)}>
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">Next up · {partnerName} & you</p>
+          <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">Next up · {partnerName} & you</p>
           <h2 id="next-up" className="font-display text-ld-headline-md text-ld-on-surface sm:text-ld-headline-lg">{plan.title}</h2>
         </div>
         {soon && <span className="shrink-0 rounded-full bg-ld-surface/80 px-3 py-1.5 text-ld-label-sm font-semibold text-ld-on-surface">{soon}</span>}
@@ -388,7 +388,7 @@ function NextUp({ plan, now, partnerName, onOpen }: { plan: PlanDTO | null; now:
         {plan.location && <li className="inline-flex items-center gap-1.5 rounded-full bg-ld-surface/70 px-3 py-1"><MapPin className="size-3.5" aria-hidden="true" />{plan.location}</li>}
         {plan.checklist.length > 0 && <li className="inline-flex items-center gap-1.5 rounded-full bg-ld-surface/70 px-3 py-1">{done} of {plan.checklist.length} ready</li>}
       </ul>
-      <button type="button" onClick={onOpen} className="inline-flex h-11 w-fit items-center gap-2 rounded-full bg-ld-on-surface px-5 text-ld-label-md text-ld-surface transition-colors hover:bg-ld-on-surface/85">
+      <button type="button" onClick={onOpen} className="inline-flex h-11 w-fit items-center gap-2 rounded-full bg-brand px-5 text-ld-label-md text-brand-foreground transition-colors hover:bg-brand/90">
         Open plan
       </button>
     </section>
@@ -397,7 +397,7 @@ function NextUp({ plan, now, partnerName, onOpen }: { plan: PlanDTO | null; now:
 
 function Stat({ icon: Icon, label, value, hint }: { icon: typeof Heart; label: string; value: string; hint: string }) {
   return (
-    <div className="flex flex-col justify-between gap-3 rounded-3xl bg-ld-surface-container-lowest p-5 shadow-sm">
+    <div className="flex flex-col justify-between gap-3 rounded-3xl border border-border bg-card p-5">
       <Icon className="size-4 text-ld-primary" aria-hidden="true" />
       <div>
         <p className="font-display text-ld-headline-md tabular-nums text-ld-on-surface">{value}</p>
@@ -414,7 +414,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={cn("rounded-full px-3 py-1.5 text-ld-caption transition-colors", active ? "bg-ld-on-surface text-ld-surface" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}
+      className={cn("rounded-full px-3 py-1.5 text-ld-caption transition-colors", active ? "bg-brand text-brand-foreground" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}
     >
       {children}
     </button>
@@ -423,7 +423,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 
 function EmptyPlans({ onStart }: { onStart: () => void }) {
   return (
-    <section aria-labelledby="plans-empty" className="relative overflow-hidden rounded-3xl bg-ld-surface-container-lowest px-6 py-16 text-center shadow-sm">
+    <section aria-labelledby="plans-empty" className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center">
       <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 size-64 rounded-full bg-ld-secondary-container/40 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-10 size-64 rounded-full bg-ld-tertiary-fixed/50 blur-3xl" />
       <div className="relative flex flex-col items-center gap-5">
@@ -436,7 +436,7 @@ function EmptyPlans({ onStart }: { onStart: () => void }) {
             Plan a date night, a weekend away or a family dinner. Add a checklist so nothing gets forgotten.
           </p>
         </div>
-        <button type="button" onClick={onStart} className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant">
+        <button type="button" onClick={onStart} className="inline-flex h-12 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant">
           <Plus className="size-5" aria-hidden="true" />
           Plan something
         </button>

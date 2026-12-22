@@ -51,8 +51,8 @@ export function BucketCompleteModal({ open, item, onClose, onComplete, onUndo }:
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6">
-      <button type="button" aria-label="Close" onClick={onClose} className="absolute inset-0 bg-ld-on-surface/30 backdrop-blur-[2px] animate-in fade-in duration-200" />
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative w-full overflow-hidden rounded-t-3xl bg-ld-surface-container-lowest p-6 shadow-[0_24px_64px_-24px_rgba(64,56,50,0.35)] animate-in slide-in-from-bottom-4 duration-300 sm:max-w-md sm:rounded-3xl">
+      <button type="button" aria-label="Close" onClick={onClose} className="absolute inset-0 bg-tale-950/40 backdrop-blur-[2px] animate-in fade-in duration-200" />
+      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative w-full overflow-hidden rounded-t-3xl bg-ld-surface-container-lowest p-6 shadow-2xl shadow-tale-950/15 animate-in slide-in-from-bottom-4 duration-300 sm:max-w-md sm:rounded-3xl">
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-full text-ld-on-surface-variant hover:bg-ld-on-surface/5">
           <X className="size-4" aria-hidden="true" />
         </button>
@@ -116,7 +116,7 @@ export function BucketCompleteModal({ open, item, onClose, onComplete, onUndo }:
             ) : (
               <span />
             )}
-            <button type="submit" disabled={saving} className={cn("inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50")}>
+            <button type="submit" disabled={saving} className={cn("inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50")}>
               {saving ? "Saving…" : alreadyDone ? "Save memory" : "Mark as done"}
             </button>
           </div>

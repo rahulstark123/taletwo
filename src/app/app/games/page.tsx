@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { ArrowRight, Clock, Users } from "lucide-react";
 import { GAME_REGION_LABEL, GAMES, type GameRegion } from "@/components/games/game-registry";
 import { GamesPager } from "@/components/games/games-pager";
+import { TONES } from "@/config/rooms";
 import { cn } from "@/lib/utils";
 import { FREE_GAME_SLUGS, PLAN_LIMITS } from "@/config/plan-limits";
 import { requireVerifiedUser } from "@/server/authorization/session";
@@ -72,14 +73,12 @@ async function GamesContent({ searchParams }: { searchParams: Promise<{ style?: 
       </header>
 
       <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" aria-label="Games">
-        {items.map((g) => (
+        {items.map((g, index) => (
           <li key={g.slug}>
-            <Link href={`/app/games/${g.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-ld-surface-container-lowest shadow-sm ring-1 ring-ld-on-surface/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_44px_-24px_rgba(64,56,50,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ld-primary">
-              <div className={`flex h-28 items-center justify-between bg-gradient-to-br px-6 ${g.cover}`}>
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-ld-surface/80 text-ld-primary shadow-sm">
-                  <g.icon className="size-6" aria-hidden="true" />
-                </span>
-                <ArrowRight className="size-5 text-ld-on-surface transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            <Link href={`/app/games/${g.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-tale-950/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-ld-primary">
+              <div className={cn("flex h-28 items-start justify-between p-5", TONES[(start + index) % TONES.length].bg, TONES[(start + index) % TONES.length].text)}>
+                <g.icon className="size-8" strokeWidth={1.5} aria-hidden="true" />
+                <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </div>
               <div className="flex flex-1 flex-col gap-3 p-6">
                 <div className="flex items-center gap-2">

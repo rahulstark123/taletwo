@@ -94,8 +94,8 @@ export function DayEditorModal({ open, day, timezone, now, onClose, onSave }: Da
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6">
-      <button type="button" aria-label="Close without saving" onClick={onClose} className="absolute inset-0 bg-ld-on-surface/30 backdrop-blur-[2px] animate-in fade-in duration-200" />
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-ld-surface shadow-[0_24px_64px_-24px_rgba(64,56,50,0.35)] animate-in slide-in-from-bottom-4 fade-in duration-300 sm:max-w-xl sm:rounded-3xl">
+      <button type="button" aria-label="Close without saving" onClick={onClose} className="absolute inset-0 bg-tale-950/40 backdrop-blur-[2px] animate-in fade-in duration-200" />
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-ld-surface shadow-2xl shadow-tale-950/15 animate-in slide-in-from-bottom-4 fade-in duration-300 sm:max-w-xl sm:rounded-3xl">
         <header className="flex items-center justify-between gap-3 border-b border-ld-on-surface/10 px-6 py-4">
           <div>
             <h2 id={titleId} className="font-display text-ld-headline-md text-ld-on-surface">{day ? "Edit this day" : "Mark a special day"}</h2>
@@ -180,7 +180,7 @@ export function DayEditorModal({ open, day, timezone, now, onClose, onSave }: Da
             </legend>
             <div role="radiogroup" className="flex flex-wrap gap-2">
               {REMINDER_OPTIONS.map((r) => (
-                <button key={r} type="button" role="radio" aria-checked={draft.reminder === r} onClick={() => setDraft((d) => ({ ...d, reminder: r }))} className={cn("h-9 rounded-full px-3.5 text-ld-label-sm transition-all", draft.reminder === r ? "bg-ld-on-surface text-ld-surface" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}>
+                <button key={r} type="button" role="radio" aria-checked={draft.reminder === r} onClick={() => setDraft((d) => ({ ...d, reminder: r }))} className={cn("h-9 rounded-full px-3.5 text-ld-label-sm transition-all", draft.reminder === r ? "bg-brand text-brand-foreground" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}>
                   {REMINDER_LABEL[r]}
                 </button>
               ))}
@@ -206,7 +206,7 @@ export function DayEditorModal({ open, day, timezone, now, onClose, onSave }: Da
 
         <footer className="flex items-center justify-between gap-3 border-t border-ld-on-surface/10 px-6 py-4">
           <span className="hidden text-ld-caption text-ld-on-surface-variant sm:inline">Ctrl + Enter to save</span>
-          <button type="button" onClick={submit} disabled={saving || !valid} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50">
+          <button type="button" onClick={submit} disabled={saving || !valid} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50">
             {saving ? "Saving…" : day ? "Save changes" : "Save day"}
           </button>
         </footer>

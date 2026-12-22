@@ -17,7 +17,7 @@ const COMING = [
 export default function FamilyPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-10">
-      <section aria-labelledby="family-soon" className="relative overflow-hidden rounded-3xl bg-ld-surface-container-lowest px-6 py-14 text-center shadow-sm sm:px-12">
+      <section aria-labelledby="family-soon" className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-14 text-center sm:px-12">
         <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 size-64 rounded-full bg-ld-secondary-container/40 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-10 size-64 rounded-full bg-ld-tertiary-fixed/50 blur-3xl" />
         <div className="relative flex flex-col items-center gap-5">
@@ -43,7 +43,7 @@ export default function FamilyPage() {
         <h2 id="family-what" className="font-display text-ld-headline-md text-ld-on-surface">What is coming</h2>
         <ul className="grid gap-4 sm:grid-cols-2">
           {COMING.map((item) => (
-            <li key={item.title} className="flex gap-4 rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm">
+            <li key={item.title} className="flex gap-4 rounded-3xl border border-border bg-card p-6">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ld-secondary-container/40 text-ld-primary">
                 <item.icon className="size-5" aria-hidden="true" />
               </span>

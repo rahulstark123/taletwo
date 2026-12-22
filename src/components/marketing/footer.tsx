@@ -1,74 +1,100 @@
-import Link from "next/link";
 import { cacheLife } from "next/cache";
+import Link from "next/link";
 import { Wordmark } from "@/components/brand/logo";
+import RasimLabsCredit from "@/components/brand/rasim-labs-credit";
+import { ROOMS } from "@/config/rooms";
 import { SITE } from "@/config/site";
+import { cn } from "@/lib/utils";
 
-const PRODUCT = [
-  { label: "Features", href: "/features" },
-  { label: "How It Works", href: "/how-it-works" },
-  { label: "Pricing", href: "/pricing" },
-] as const;
+const linkClass =
+  "relative inline-block rounded-sm py-1.5 text-white/80 decoration-tale-300 decoration-2 underline-offset-4 outline-none transition-colors hover:text-white hover:underline focus-visible:ring-[3px] focus-visible:ring-white/70";
 
-const COMPANY = [
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-] as const;
+const COLUMNS = [
+  { title: "Inside TaleTwo", links: ROOMS.slice(0, 6).map((room) => ({ label: room.name, href: `/features#${room.id}` })) },
+  {
+    title: "Explore",
+    links: [
+      { label: "All features", href: "/features" },
+      { label: "How it works", href: "/how-it-works" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Questions", href: "/#faq" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
+      { label: "Log in", href: "/login" },
+      { label: "Create your space", href: "/signup" },
+    ],
+  },
+];
 
-const LEGAL = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Service", href: "/terms" },
-] as const;
-
+/** Deep rose in both light and dark mode, ending in the product name at full width. */
 export async function MarketingFooter() {
   const year = await currentYear();
+
   return (
-    <footer className="mt-20 w-full border-t border-ld-surface-container-highest bg-ld-surface-container-low">
-      <div className="mx-auto max-w-[1240px] px-5 pb-10 pt-14 md:px-6 lg:px-8">
-        <div className="mb-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5 lg:gap-8">
-          <div className="flex flex-col gap-3 lg:col-span-2">
+    <footer className="dark overflow-hidden bg-tale-950 text-white">
+      <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 sm:pt-24">
+        <div className="grid gap-16 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
+          <div>
             <Wordmark />
-            <p className="max-w-sm font-display text-ld-headline-lg-mobile italic text-ld-on-surface-variant">
-              Your little world, made for two.
+            <p className="mt-8 max-w-md text-pretty font-display text-2xl font-light leading-snug sm:text-[1.75rem]">
+              {SITE.tagline} A private place for shared memories, love letters, plans and play.
             </p>
-            <div className="flex flex-col gap-1">
-              <a href={`mailto:${SITE.supportEmail}`} className="text-ld-body-sm text-ld-on-surface-variant transition-colors duration-200 hover:text-ld-primary">
+            <div className="mt-8 flex flex-col items-start text-lg">
+              <a href={`mailto:${SITE.supportEmail}`} className={cn(linkClass, "text-tale-200")}>
                 {SITE.supportEmail}
               </a>
-              <a href={`tel:${SITE.supportPhone}`} className="text-ld-body-sm text-ld-on-surface-variant transition-colors duration-200 hover:text-ld-primary">
+              <a href={`tel:${SITE.supportPhone}`} className={cn(linkClass, "text-tale-200")}>
                 {SITE.supportPhone}
               </a>
             </div>
+            <RasimLabsCredit className="-ml-2 mt-6 hover:bg-white/10" />
           </div>
-          <FooterColumn title="Product" links={PRODUCT} />
-          <FooterColumn title="Company" links={COMPANY} />
-          <FooterColumn title="Legal" links={LEGAL} />
-        </div>
-        <div className="flex flex-col items-center justify-between gap-2 border-t border-ld-surface-container-highest pt-6 sm:flex-row">
-          <p className="text-ld-caption text-ld-outline">© {year} TaleTwo. All rights reserved.</p>
-          <p className="text-ld-caption text-ld-outline">Crafted with care for cross-border couples worldwide.</p>
-        </div>
-        <p className="pt-4 text-center font-display text-ld-body-sm italic text-ld-on-surface-variant">
-          Gratitude to the universe for all the success and love.
-        </p>
-      </div>
-    </footer>
-  );
-}
 
-function FooterColumn({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
-  return (
-    <nav aria-label={`Footer ${title.toLowerCase()}`} className="flex flex-col gap-3">
-      <span className="text-ld-label-sm uppercase tracking-wider text-ld-outline">{title}</span>
-      <ul className="flex flex-col gap-3">
-        {links.map((link) => (
-          <li key={link.href} className="leading-none">
-            <Link href={link.href} className="text-ld-body-sm text-ld-on-surface-variant transition-colors duration-200 hover:text-ld-primary">
-              {link.label}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3">
+            {COLUMNS.map((column) => (
+              <nav key={column.title} aria-label={column.title}>
+                <h2 className="text-sm text-white/70">{column.title}</h2>
+                <ul className="mt-3">
+                  {column.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className={linkClass}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-20 flex flex-col gap-x-8 gap-y-2 border-t border-white/15 pt-6 text-sm text-white/75 md:flex-row md:items-center md:justify-between">
+          <p>© {year} TaleTwo. All rights reserved.</p>
+          <p>Gratitude to the universe for all the success and love.</p>
+          <nav aria-label="Legal" className="flex gap-x-6">
+            <Link href="/privacy" className={linkClass}>
+              Privacy Policy
             </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
+            <Link href="/terms" className={linkClass}>
+              Terms of Service
+            </Link>
+          </nav>
+        </div>
+      </div>
+
+      {/* The name at full width, its feet just below the page edge. Sized in vw so it always spans the screen. */}
+      <p
+        aria-hidden="true"
+        className="pointer-events-none mt-10 h-[0.68em] select-none whitespace-nowrap text-center font-display text-[26vw] font-light leading-[0.9] tracking-[-0.03em] text-white"
+      >
+        {SITE.name}
+      </p>
+    </footer>
   );
 }
 

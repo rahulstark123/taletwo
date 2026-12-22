@@ -35,11 +35,11 @@ export function HomeCard({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className={cn("flex flex-col gap-6 rounded-3xl bg-ld-surface-container-lowest p-6 shadow-sm md:p-7", className)}
+      className={cn("flex flex-col gap-6 rounded-3xl border border-border bg-card p-6 md:p-7", className)}
     >
       <header className="flex items-start justify-between gap-4">
         <div className="min-w-0 space-y-1">
-          {eyebrow && <p className="text-ld-label-sm font-semibold uppercase tracking-wider text-ld-primary">{eyebrow}</p>}
+          {eyebrow && <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">{eyebrow}</p>}
           <h2 id={`${id}-title`} className="font-display text-ld-headline-md text-ld-on-surface">
             {title}
           </h2>
@@ -109,7 +109,7 @@ export function AnniversaryCard({
     <HomeCard id="anniversary" title={label} eyebrow="Next special day" className="bg-ld-surface-container">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="font-display text-[56px] font-semibold leading-none text-ld-primary">{days === 0 ? "Today" : days}</p>
+          <p className="font-display text-[56px] leading-none text-ld-primary font-light tracking-[-0.02em]">{days === 0 ? "Today" : days}</p>
           <p className="mt-2 text-ld-body-sm text-ld-on-surface-variant">
             {days === 0 ? "Happy day to you both." : days === 1 ? "day to go" : "days to go"} · {date}
           </p>
@@ -191,9 +191,9 @@ export interface MemoryPreview {
 }
 
 const TILE: Record<MemoryPreview["tone"], string> = {
-  rose: "from-ld-secondary-container to-ld-surface-container",
-  stone: "from-ld-surface-container-highest to-ld-outline-variant/60",
-  sage: "from-ld-tertiary-fixed to-ld-surface-container",
+  rose: "from-tale-300 to-tale-200",
+  stone: "from-tale-200 to-tale-50",
+  sage: "from-sage-200 to-sage-300",
 };
 
 export function RecentMemoriesCard({ memories }: { memories: MemoryPreview[] }) {
@@ -343,7 +343,7 @@ export function BucketListProgressCard({
         <>
           <div className="space-y-2">
             <div className="flex items-baseline justify-between">
-              <span className="font-display text-[40px] leading-none text-ld-primary">{percent}%</span>
+              <span className="font-display text-[40px] leading-none text-ld-primary font-light tracking-[-0.02em]">{percent}%</span>
               <span className="text-ld-caption text-ld-on-surface-variant">
                 {completed} of {total} dreams
               </span>
@@ -416,11 +416,11 @@ export function PremiumUpgradeCard() {
   return (
     <section
       aria-labelledby="premium-card-heading"
-      className="relative flex flex-col gap-5 overflow-hidden rounded-3xl bg-ld-surface-container-lowest p-7 shadow-sm ring-1 ring-ld-secondary-container md:flex-row md:items-center md:justify-between"
+      className="relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-border bg-card p-7 md:flex-row md:items-center md:justify-between"
     >
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 size-56 rounded-full bg-ld-secondary-container/40 blur-3xl" />
       <div className="relative max-w-xl space-y-2">
-        <p className="text-ld-label-sm font-semibold uppercase tracking-wider text-ld-primary">Pro and Max</p>
+        <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">Pro and Max</p>
         <h2 id="premium-card-heading" className="font-display text-ld-headline-md text-ld-on-surface">
           Make room for the whole story.
         </h2>
@@ -430,7 +430,7 @@ export function PremiumUpgradeCard() {
       </div>
       <Link
         href="/app/subscriptions"
-        className="relative inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-ld-primary px-7 text-ld-label-md text-ld-on-primary shadow-[0_6px_20px_rgba(201,126,139,0.25)] transition-colors hover:bg-ld-on-primary-fixed-variant"
+        className="relative inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-ld-primary px-7 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant"
       >
         See plans
         <ArrowRight className="size-4" aria-hidden="true" />
@@ -445,10 +445,10 @@ export function AddPartnerCard() {
   return (
     <section
       aria-labelledby="add-partner-title"
-      className="relative flex flex-col gap-5 overflow-hidden rounded-3xl bg-ld-secondary-container/30 p-7 shadow-sm md:flex-row md:items-center md:justify-between"
+      className="relative flex flex-col gap-5 overflow-hidden rounded-3xl bg-ld-secondary-container/30 p-7 md:flex-row md:items-center md:justify-between"
     >
       <div className="relative max-w-xl space-y-2">
-        <p className="text-ld-label-sm font-semibold uppercase tracking-wider text-ld-primary">Your space is ready</p>
+        <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">Your space is ready</p>
         <h2 id="add-partner-title" className="font-display text-ld-headline-md text-ld-on-surface">
           Add your partner.
         </h2>
@@ -458,7 +458,7 @@ export function AddPartnerCard() {
       </div>
       <Link
         href="/app/settings"
-        className="relative inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-ld-primary px-7 text-ld-label-md text-ld-on-primary shadow-[0_6px_20px_rgba(201,126,139,0.25)] transition-colors hover:bg-ld-on-primary-fixed-variant"
+        className="relative inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-ld-primary px-7 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant"
       >
         Get my space code
         <ArrowRight className="size-4" aria-hidden="true" />

@@ -39,19 +39,20 @@ export function ThemeRoot({ theme, children }: { theme: ThemeChoice; children: R
   const dark = useIsDark(theme);
 
   // Menus and pop-ups are drawn in a portal at the end of the page, outside this wrapper, so the dark class
-  // is also set on the page root. It is removed again when the signed-in app is left.
+  // and the app's design tokens are also set on the page root. They are removed again when the signed-in app is left.
   useEffect(() => {
     const root = document.documentElement;
+    root.classList.add("workspace");
     root.classList.toggle("dark", dark);
     root.style.colorScheme = dark ? "dark" : "light";
     return () => {
-      root.classList.remove("dark");
+      root.classList.remove("dark", "workspace");
       root.style.colorScheme = "";
     };
   }, [dark]);
 
   return (
-    <div className={dark ? "dark" : undefined} style={{ colorScheme: dark ? "dark" : "light" }}>
+    <div className={dark ? "workspace dark" : "workspace"} style={{ colorScheme: dark ? "dark" : "light" }}>
       {children}
     </div>
   );

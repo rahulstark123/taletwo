@@ -104,7 +104,7 @@ export function SubscriptionsView({ currentPlan, userName, userEmail, billingCur
                 onClick={() => setCycle(c)}
                 className={cn(
                   "inline-flex items-center gap-2 rounded-full px-5 py-2 text-ld-label-sm transition-colors",
-                  active ? "bg-ld-surface-container-lowest text-ld-on-surface shadow-sm" : "text-ld-on-surface-variant hover:text-ld-on-surface"
+                  active ? "bg-brand text-brand-foreground" : "text-ld-on-surface-variant hover:text-ld-on-surface"
                 )}
               >
                 {c === "month" ? "Monthly" : "Yearly"}
@@ -122,7 +122,7 @@ export function SubscriptionsView({ currentPlan, userName, userEmail, billingCur
           <button
             type="button"
             onClick={() => setShowReceipts(true)}
-            className="inline-flex h-10 items-center gap-2 rounded-xl bg-ld-surface-container-lowest px-4 text-ld-label-sm text-ld-on-surface ring-1 ring-ld-outline-variant/50 transition-colors hover:bg-ld-surface"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-ld-surface-container-lowest px-4 text-ld-label-sm text-ld-on-surface ring-1 ring-ld-outline-variant/50 transition-colors hover:bg-ld-surface"
           >
             <Receipt className="size-4 text-ld-primary" aria-hidden="true" />
             My receipts
@@ -139,12 +139,12 @@ export function SubscriptionsView({ currentPlan, userName, userEmail, billingCur
             <article
               key={plan.id}
               className={cn(
-                "relative flex flex-col rounded-3xl bg-ld-surface-container-lowest p-7 shadow-sm",
+                "relative flex flex-col rounded-3xl border border-border bg-card p-7",
                 plan.id === "pro" && "ring-2 ring-ld-primary/30 shadow-md"
               )}
             >
               {plan.highlight && (
-                <span className="absolute right-5 top-5 rounded-full bg-ld-primary px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ld-on-primary">
+                <span className="absolute right-5 top-5 rounded-full bg-ld-primary px-3 py-1 text-[11px] font-mono font-medium uppercase tracking-[0.14em] text-ld-on-primary">
                   {plan.highlight}
                 </span>
               )}
@@ -154,7 +154,7 @@ export function SubscriptionsView({ currentPlan, userName, userEmail, billingCur
               </div>
               <p className="mt-2 min-h-[48px] text-ld-body-sm text-ld-on-surface-variant">{plan.tagline}</p>
               <div className="my-5 flex items-baseline gap-1.5">
-                <span className="font-display text-[40px] font-bold text-ld-on-surface">{priceLabel(plan, cycle, billingCurrency)}</span>
+                <span className="font-display text-[40px] text-ld-on-surface font-light tracking-[-0.02em]">{priceLabel(plan, cycle, billingCurrency)}</span>
                 {isPaid && <span className="text-ld-body-sm text-ld-on-surface-variant">{cycle === "month" ? "/ month" : "/ year"}</span>}
               </div>
               {isPaid && cycle === "year" && (
@@ -166,7 +166,7 @@ export function SubscriptionsView({ currentPlan, userName, userEmail, billingCur
                   <p className="text-center text-ld-caption text-ld-on-surface-variant">Active until {untilLabel(current.currentPeriodEnd)}</p>
                 )}
                 {!isPaid ? (
-                  <button type="button" disabled className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ld-surface-container text-ld-label-md text-ld-on-surface-variant">
+                  <button type="button" disabled className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ld-surface-container text-ld-label-md text-ld-on-surface-variant">
                     {current.plan === "free" ? (
                       <>
                         <CircleDashed className="size-4" aria-hidden="true" />
@@ -177,7 +177,7 @@ export function SubscriptionsView({ currentPlan, userName, userEmail, billingCur
                     )}
                   </button>
                 ) : includedInCurrent ? (
-                  <button type="button" disabled className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ld-surface-container text-ld-label-md text-ld-on-surface-variant">
+                  <button type="button" disabled className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ld-surface-container text-ld-label-md text-ld-on-surface-variant">
                     Included in your plan
                   </button>
                 ) : (
@@ -185,8 +185,8 @@ export function SubscriptionsView({ currentPlan, userName, userEmail, billingCur
                     type="button"
                     onClick={() => setBuying(plan)}
                     className={cn(
-                      "inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl text-ld-label-md transition-opacity hover:opacity-90",
-                      isCurrent ? "bg-ld-surface-container text-ld-on-surface" : "bg-ld-primary text-ld-on-primary shadow-[0_4px_14px_rgba(201,126,139,0.3)]"
+                      "inline-flex h-11 w-full items-center justify-center gap-2 rounded-full text-ld-label-md transition-opacity hover:opacity-90",
+                      isCurrent ? "bg-ld-surface-container text-ld-on-surface" : "bg-ld-primary text-ld-on-primary shadow-lg shadow-tale-950/15"
                     )}
                   >
                     {isCurrent ? (
@@ -209,11 +209,11 @@ export function SubscriptionsView({ currentPlan, userName, userEmail, billingCur
         <h2 id="compare-heading" className="font-display text-ld-title-lg text-ld-on-surface">
           Compare plans
         </h2>
-        <div className="overflow-x-auto rounded-3xl bg-ld-surface-container-lowest shadow-sm">
+        <div className="overflow-x-auto rounded-3xl border border-border bg-card">
           <table className="w-full min-w-[560px] border-separate border-spacing-0 text-left">
             <thead>
               <tr>
-                <th scope="col" className="sticky left-0 bg-ld-surface-container-lowest px-5 py-4 text-ld-label-sm text-ld-on-surface-variant">
+                <th scope="col" className="sticky left-0 bg-card px-5 py-4 text-ld-label-sm text-ld-on-surface-variant">
                   Feature
                 </th>
                 {APP_PLANS.map((p) => (
@@ -266,7 +266,7 @@ function FeatureGroupRows({ title, rows }: { title: string; rows: (typeof PLAN_F
       </tr>
       {rows.map((row) => (
         <tr key={row.label} className="border-t border-ld-outline-variant/30">
-          <th scope="row" className="sticky left-0 bg-ld-surface-container-lowest px-5 py-3 text-ld-body-sm font-normal text-ld-on-surface">
+          <th scope="row" className="sticky left-0 bg-card px-5 py-3 text-ld-body-sm font-normal text-ld-on-surface">
             {row.label}
           </th>
           <td className="px-5 py-3 text-center"><Cell value={row.free} /></td>

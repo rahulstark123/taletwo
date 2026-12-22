@@ -41,7 +41,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-ld-on-surface/40 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-tale-950/40 p-4 backdrop-blur-sm"
       role="presentation"
       onMouseDown={(e) => e.target === e.currentTarget && !busy && onCancel()}
     >
@@ -58,7 +58,7 @@ export function ConfirmDialog({
           </div>
         </div>
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <button type="button" onClick={onCancel} disabled={busy} className="h-11 rounded-xl px-5 text-ld-label-md text-ld-on-surface-variant hover:bg-ld-surface-container disabled:opacity-50">
+          <button type="button" onClick={onCancel} disabled={busy} className="h-11 rounded-full px-5 text-ld-label-md text-ld-on-surface-variant hover:bg-ld-surface-container disabled:opacity-50">
             {cancelLabel}
           </button>
           <button
@@ -66,7 +66,7 @@ export function ConfirmDialog({
             onClick={onConfirm}
             disabled={busy}
             className={cn(
-              "inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-ld-label-md disabled:opacity-60",
+              "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-ld-label-md disabled:opacity-60",
               destructive ? "bg-ld-error text-ld-on-error" : "bg-ld-primary text-ld-on-primary"
             )}
           >

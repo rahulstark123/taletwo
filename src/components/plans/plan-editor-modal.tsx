@@ -154,13 +154,13 @@ export function PlanEditorModal({ open, plan, currency, onClose, onSave }: PlanE
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6">
-      <button type="button" aria-label="Close without saving" onClick={requestClose} className="absolute inset-0 bg-ld-on-surface/30 backdrop-blur-[2px] animate-in fade-in duration-200" />
+      <button type="button" aria-label="Close without saving" onClick={requestClose} className="absolute inset-0 bg-tale-950/40 backdrop-blur-[2px] animate-in fade-in duration-200" />
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-ld-surface shadow-[0_24px_64px_-24px_rgba(64,56,50,0.35)] animate-in slide-in-from-bottom-4 fade-in duration-300 sm:max-w-2xl sm:rounded-3xl"
+        className="relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-ld-surface shadow-2xl shadow-tale-950/15 animate-in slide-in-from-bottom-4 fade-in duration-300 sm:max-w-2xl sm:rounded-3xl"
       >
         {/* Cover previews the kind */}
         <div className={cn("relative flex h-20 shrink-0 items-center justify-between bg-gradient-to-br px-6", kindStyle.cover)}>
@@ -358,7 +358,7 @@ export function PlanEditorModal({ open, plan, currency, onClose, onSave }: PlanE
                 placeholder="Add something to remember… (Enter)"
                 className="h-10 min-w-0 flex-1 rounded-xl border border-ld-outline-variant bg-ld-surface-container-lowest px-3 text-ld-body-sm text-ld-on-surface placeholder:text-ld-outline focus:border-ld-primary focus:outline-none focus:ring-2 focus:ring-ld-primary/25"
               />
-              <button type="button" onClick={addItem} disabled={!newItem.trim() || draft.checklist.length >= 30} className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-ld-surface-container px-3 text-ld-label-sm text-ld-on-surface hover:bg-ld-surface-container-high disabled:opacity-40">
+              <button type="button" onClick={addItem} disabled={!newItem.trim() || draft.checklist.length >= 30} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ld-surface-container px-3 text-ld-label-sm text-ld-on-surface hover:bg-ld-surface-container-high disabled:opacity-40">
                 <Plus className="size-4" aria-hidden="true" />
                 Add
               </button>
@@ -378,7 +378,7 @@ export function PlanEditorModal({ open, plan, currency, onClose, onSave }: PlanE
                     role="radio"
                     aria-checked={active}
                     onClick={() => setDraft((d) => ({ ...d, status: s }))}
-                    className={cn("h-10 rounded-full px-4 text-ld-label-sm transition-colors", active ? "bg-ld-on-surface text-ld-surface" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}
+                    className={cn("h-10 rounded-full px-4 text-ld-label-sm transition-colors", active ? "bg-brand text-brand-foreground" : "bg-ld-surface-container text-ld-on-surface-variant hover:bg-ld-surface-container-high")}
                   >
                     {STATUS_LABEL[s]}
                   </button>
@@ -389,7 +389,7 @@ export function PlanEditorModal({ open, plan, currency, onClose, onSave }: PlanE
 
           {error && <p role="alert" className="absolute inset-x-4 bottom-20 z-20 rounded-xl bg-ld-error-container px-4 py-2 text-ld-caption text-ld-on-error-container shadow-lg sm:inset-x-6">{error}</p>}
           {confirmDiscard && (
-            <div role="alertdialog" aria-label="Discard changes?" className="absolute inset-x-4 bottom-20 z-20 flex flex-col gap-3 rounded-2xl bg-ld-surface-container-highest p-4 text-ld-body-sm text-ld-on-surface shadow-[0_16px_40px_-12px_rgba(33,26,21,0.45)] ring-1 ring-ld-on-surface/10 sm:inset-x-6 sm:flex-row sm:items-center sm:justify-between">
+            <div role="alertdialog" aria-label="Discard changes?" className="absolute inset-x-4 bottom-20 z-20 flex flex-col gap-3 rounded-2xl bg-ld-surface-container-highest p-4 text-ld-body-sm text-ld-on-surface shadow-2xl shadow-tale-950/15 ring-1 ring-ld-on-surface/10 sm:inset-x-6 sm:flex-row sm:items-center sm:justify-between">
               <span>Close without saving your changes?</span>
               <div className="flex gap-2">
                 <button type="button" onClick={() => setConfirmDiscard(false)} className="rounded-full px-4 py-2 text-ld-label-sm hover:bg-ld-on-surface/5">Keep editing</button>
@@ -405,7 +405,7 @@ export function PlanEditorModal({ open, plan, currency, onClose, onSave }: PlanE
             type="button"
             onClick={submit}
             disabled={saving || !titleOk || !budgetOk}
-            className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-[0_8px_20px_rgba(201,126,139,0.28)] transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50"
+            className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-ld-primary px-6 text-ld-label-md text-ld-on-primary shadow-lg shadow-tale-950/15 transition-colors hover:bg-ld-on-primary-fixed-variant disabled:opacity-50"
           >
             {saving ? "Saving…" : plan ? "Save changes" : "Save plan"}
           </button>

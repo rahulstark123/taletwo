@@ -79,7 +79,7 @@ export function WhoKnowsBetter() {
 function Pick({ label, q, selected, onSelect, next }: { label: string; q: GuessQuestion; selected: number | null; onSelect: (i: number) => void; next: React.ReactNode }) {
   return (
     <div className="space-y-5">
-      <p className="text-ld-label-sm font-semibold uppercase tracking-widest text-ld-primary">{label}</p>
+      <p className="text-ld-label-sm font-mono font-medium uppercase tracking-[0.14em] text-ld-primary">{label}</p>
       <p className="font-display text-ld-headline-md text-ld-on-surface">{q.prompt}</p>
       <div role="radiogroup" className="grid gap-3 sm:grid-cols-2">
         {q.options.map((o, i) => (
@@ -170,8 +170,8 @@ export function LoveCalculator() {
 
         <p className="sr-only" aria-live="polite">{result ? `${result.percent} percent. ${result.message}` : ""}</p>
         {result && (
-          <div className="max-w-md rounded-3xl bg-gradient-to-br from-ld-secondary-container via-[#fbe3e6] to-ld-surface-container p-6 text-center animate-in fade-in zoom-in-95 duration-500">
-            <p className="font-display text-[48px] leading-none text-ld-on-surface">{result.percent}%</p>
+          <div className="max-w-md rounded-3xl bg-gradient-to-br from-tale-300 to-tale-200 p-6 text-center animate-in fade-in zoom-in-95 duration-500">
+            <p className="font-display text-[48px] leading-none text-ld-on-surface font-light tracking-[-0.02em]">{result.percent}%</p>
             <p className="mt-2 text-ld-caption text-ld-on-surface-variant">{a || "You"} &amp; {b || "your partner"}</p>
             <p className="mt-4 font-display text-ld-title-lg text-ld-on-surface">{result.message}</p>
           </div>
